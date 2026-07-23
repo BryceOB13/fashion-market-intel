@@ -1,0 +1,67 @@
+[project]
+name = "fashion-market-intel"
+version = "0.1.0"
+description = "Event-time fashion market intelligence: resale supply, realized demand and cultural evidence joined through shared entities, terms and point-in-time signals"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "duckdb>=1.1",
+    "pydantic>=2.7",
+    "sqlglot>=25.0",
+    "httpx>=0.27",
+    "python-dateutil>=2.9",
+    "pytz>=2024.1",
+    "typer>=0.12",
+]
+
+[project.optional-dependencies]
+capture = ["playwright>=1.45"]
+retrieval = ["lancedb>=0.15", "pyarrow>=17.0"]
+agent = ["langgraph>=0.2", "dspy>=2.5", "exa-py>=1.0"]
+service = ["fastapi>=0.111", "uvicorn>=0.30", "streamlit>=1.36"]
+orchestration = ["dagster>=1.8", "prefect>=3.0"]
+cloud = ["psycopg[binary]>=3.2", "boto3>=1.34"]
+spec = ["openpyxl>=3.1"]
+mcp = ["fastmcp>=3.4"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-timeout>=2.3",
+    "pytest-xdist>=3.5",
+    "ruff>=0.5",
+]
+
+[project.scripts]
+fmi = "fmi.cli:app"
+fmi-mcp = "fmi.mcp_server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fmi"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+exclude = ["packages/streetwear-trend-detector"]
+
+[tool.ruff.lint.per-file-ignores]
+# controlled_values.py is generated from the workbook; its availability-code
+# enum members mirror the sheet's single-letter codes (P, O, E, A, T),
+# including the ambiguous-looking O, so E741 does not apply.
+"src/fmi/vocab/controlled_values.py" = ["E741"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Parallel by default (pytest-xdist, one worker per available core): the
+# suite is roughly twice as fast as a serial run, and nobody should have to
+# remember a flag to get that. Override with `-p no:xdist` or `-n 0` when
+# debugging, because parallel workers interleave output and hide which test
+# printed what.
+addopts = "-n auto"
+markers = [
+    "pg_dialect: executes SQL against a real PostgreSQL engine via DATABASE_URL; skips when the engine is absent (CI runs these against a postgres:16 service container)",
+]
