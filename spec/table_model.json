@@ -1,0 +1,130 @@
+[
+  {
+    "table": "capture_runs",
+    "grain": "One ingestion/capture execution",
+    "primary_key": "capture_id",
+    "core_contents": "source, method, environment, query manifest, status",
+    "parquet_partitions": "year(started_at)/source",
+    "implementation_notes": "Audit and reproducibility envelope. Playwright metadata is mandatory for page captures."
+  },
+  {
+    "table": "raw_observations",
+    "grain": "One immutable source record at one observation time",
+    "primary_key": "observation_id",
+    "core_contents": "native ID/type, URLs, observed_at, hashes, raw artifact paths",
+    "parquet_partitions": "source/date(observed_at)/record_type",
+    "implementation_notes": "Append-only landing table over partitioned Parquet."
+  },
+  {
+    "table": "resale_listings",
+    "grain": "One marketplace listing/item/product identity",
+    "primary_key": "source + listing_id",
+    "core_contents": "brand, item, taxonomy, size, condition, seller, location, URL",
+    "parquet_partitions": "source/category",
+    "implementation_notes": "Slow-changing identity attributes; snapshot-changing values live elsewhere."
+  },
+  {
+    "table": "listing_snapshots",
+    "grain": "One listing or market quote at observation time",
+    "primary_key": "source + listing_id + observed_at",
+    "core_contents": "status, lifecycle, asks/bids/prices, engagement, seller metrics",
+    "parquet_partitions": "source/date(observed_at)/status",
+    "implementation_notes": "Preserves price/status history and lets sold transitions produce date intervals."
+  },
+  {
+    "table": "sale_events",
+    "grain": "One explicit sold transaction/event",
+    "primary_key": "sale_event_id",
+    "core_contents": "listing/product/variant, sold_at, precision, price, quantity, evidence",
+    "parquet_partitions": "source/date(sold_at)",
+    "implementation_notes": "Only explicit or authorized transactions; never convert an ask into a sale."
+  },
+  {
+    "table": "collections",
+    "grain": "One named runway/retail collection",
+    "primary_key": "collection_id",
+    "core_contents": "brand, designers, raw label, year, season type, release date",
+    "parquet_partitions": "brand/year",
+    "implementation_notes": "Season is one attribute; analysis focuses on terms, influences, reception and resurgence."
+  },
+  {
+    "table": "cultural_documents",
+    "grain": "One editorial, campaign, interview, forum or archive document",
+    "primary_key": "document_id",
+    "core_contents": "URL, author, publication/retrieval time, temporal role, text path",
+    "parquet_partitions": "source/year(published_at)/document_type",
+    "implementation_notes": "Separates contemporaneous evidence from later retrospectives."
+  },
+  {
+    "table": "fashion_entities",
+    "grain": "One canonical concept/person/thing",
+    "primary_key": "entity_id",
+    "core_contents": "type, canonical name, aliases",
+    "parquet_partitions": "entity_type",
+    "implementation_notes": "Neutral ontology spanning designers, eras, techniques, treatments, subcultures and controversies."
+  },
+  {
+    "table": "fashion_terms",
+    "grain": "One canonical observed phrase",
+    "primary_key": "term_id",
+    "core_contents": "verbatim and normalized term, type",
+    "parquet_partitions": "term_type",
+    "implementation_notes": "Terms remain evidence-backed and source-neutral."
+  },
+  {
+    "table": "evidence_spans",
+    "grain": "One minimal cited text/attribute span",
+    "primary_key": "evidence_id",
+    "core_contents": "source object, quote/offsets, stance, confidence",
+    "parquet_partitions": "source/date",
+    "implementation_notes": "Traceability for every semantic claim."
+  },
+  {
+    "table": "fashion_relationships",
+    "grain": "One evidence-backed semantic relation",
+    "primary_key": "relationship_id",
+    "core_contents": "subject, predicate, object, validity, evidence, confidence",
+    "parquet_partitions": "predicate",
+    "implementation_notes": "Captures inspirations, references, reception, influence and resurgence."
+  },
+  {
+    "table": "entity_links",
+    "grain": "One object-to-entity/term/collection link",
+    "primary_key": "link_id",
+    "core_contents": "object type/id, entity, method, confidence, evidence",
+    "parquet_partitions": "source_object_type",
+    "implementation_notes": "Bridge for joining resale, Reddit and web evidence without hard-coding designer names."
+  },
+  {
+    "table": "embeddings",
+    "grain": "One vector for one object/content/model version",
+    "primary_key": "embedding_id",
+    "core_contents": "object ID, modality, model version, content hash, LanceDB locator",
+    "parquet_partitions": "object_type/model_name",
+    "implementation_notes": "Semantic and visual retrieval index; DuckDB IDs remain authoritative."
+  },
+  {
+    "table": "signals_daily",
+    "grain": "One point-in-time feature row per entity/region/day",
+    "primary_key": "entity_id + region_id + signal_date",
+    "core_contents": "market, language, chatter, breakout, resurgence and sample-quality features",
+    "parquet_partitions": "grain/year(signal_date)/region_id",
+    "implementation_notes": "Reusable feature store for indices, backtests, alerts and user queries."
+  },
+  {
+    "table": "query_traces",
+    "grain": "One natural-language research request",
+    "primary_key": "query_trace_id",
+    "core_contents": "intent, entity resolution, as-of cutoff, SQL, Exa requests, evidence and answer",
+    "parquet_partitions": "year(created_at)",
+    "implementation_notes": "Makes every answer reproducible and auditable."
+  },
+  {
+    "table": "evaluation_results",
+    "grain": "One metric result per test example",
+    "primary_key": "eval_id",
+    "core_contents": "task, dataset, expected/predicted output, metric, model/program, cost and latency",
+    "parquet_partitions": "task/dataset_version",
+    "implementation_notes": "Quality gate for LLM extraction, retrieval, SQL generation and answers."
+  }
+]

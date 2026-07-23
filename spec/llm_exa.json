@@ -1,0 +1,140 @@
+{
+  "workflow_steps": [
+    {
+      "step": 1,
+      "stage": "Parse question",
+      "behavior": "LLM produces a typed intent: entities, terms, time range, region, market measures, evidence need and comparison.",
+      "persisted_output": "query_intent JSON",
+      "technology": "DSPy signature + schema validation"
+    },
+    {
+      "step": 2,
+      "stage": "Resolve language",
+      "behavior": "Match exact aliases, hybrid-search similar terms and inspect nearby graph relationships.",
+      "persisted_output": "resolved entities/terms with candidates and confidence",
+      "technology": "DuckDB + LanceDB"
+    },
+    {
+      "step": 3,
+      "stage": "Plan analysis",
+      "behavior": "Choose marts, measures, cohorts, point-in-time cutoff and comparison baseline.",
+      "persisted_output": "query plan",
+      "technology": "Rule layer + LLM planner"
+    },
+    {
+      "step": 4,
+      "stage": "Generate SQL",
+      "behavior": "Produce DuckDB SQL only against allowlisted read views.",
+      "persisted_output": "candidate SQL",
+      "technology": "LLM"
+    },
+    {
+      "step": 5,
+      "stage": "Validate SQL",
+      "behavior": "Parse AST, reject writes/unknown tables, require time bounds and row limits, then dry-run.",
+      "persisted_output": "validated SQL + policy report",
+      "technology": "SQLGlot"
+    },
+    {
+      "step": 6,
+      "stage": "Run local analytics",
+      "behavior": "Execute metrics and fetch the exact rows supporting the answer.",
+      "persisted_output": "tabular result + query profile",
+      "technology": "DuckDB"
+    },
+    {
+      "step": 7,
+      "stage": "Retrieve local evidence",
+      "behavior": "Hybrid-search documents/listings and traverse evidence-backed relationships.",
+      "persisted_output": "ranked evidence candidates",
+      "technology": "LanceDB + relationship tables"
+    },
+    {
+      "step": 8,
+      "stage": "Decide on web research",
+      "behavior": "Use Exa only when the local corpus lacks current, contemporaneous or primary-source evidence.",
+      "persisted_output": "research decision and gap list",
+      "technology": "LangGraph routing node"
+    },
+    {
+      "step": 9,
+      "stage": "Build Exa searches",
+      "behavior": "Generate domain/date-bounded searches from resolved entities, exact phrases, collection labels and missing evidence types.",
+      "persisted_output": "Exa query manifest",
+      "technology": "DSPy query-rewrite program"
+    },
+    {
+      "step": 10,
+      "stage": "Fetch and normalize evidence",
+      "behavior": "Retrieve contents, dedupe URLs, classify temporal role and extract minimal evidence spans.",
+      "persisted_output": "cultural_documents + evidence_spans",
+      "technology": "Exa + typed extraction"
+    },
+    {
+      "step": 11,
+      "stage": "Reconcile claims",
+      "behavior": "Compare web evidence with local market/social results; surface disagreement rather than averaging it away.",
+      "persisted_output": "supported, contradicted and unresolved claims",
+      "technology": "LLM verifier + deterministic checks"
+    },
+    {
+      "step": 12,
+      "stage": "Compose answer",
+      "behavior": "Return the trend, magnitude, timing, confidence, caveats and source links.",
+      "persisted_output": "cited answer",
+      "technology": "LLM"
+    },
+    {
+      "step": 13,
+      "stage": "Expose reproducibility",
+      "behavior": "Attach final SQL, filters, as-of time, source IDs and query manifest.",
+      "persisted_output": "research trace",
+      "technology": "FastAPI / Streamlit"
+    },
+    {
+      "step": 14,
+      "stage": "Evaluate",
+      "behavior": "Score entity links, collection attribution, SQL execution, retrieval recall, citation support and answer correctness.",
+      "persisted_output": "evaluation record",
+      "technology": "DSPy metrics + curated test set"
+    }
+  ],
+  "exa_research_modes": [
+    {
+      "research_mode": "Contemporaneous collection language",
+      "query_pattern": "{brand} {collection_label} review inspiration materials silhouette",
+      "filters": "Window around show/release date; prioritize first-party and original reviews.",
+      "purpose": "Original terms, inspirations, reactions and comparisons without hindsight."
+    },
+    {
+      "research_mode": "Later resurgence",
+      "query_pattern": "{entity_or_term} archive resurgence reissue influence revival",
+      "filters": "Current/recent window; include fashion press, retailers and interviews.",
+      "purpose": "Evidence that a historical idea is being reused, reissued or newly discussed."
+    },
+    {
+      "research_mode": "Named influence",
+      "query_pattern": "{designer_or_collection} references inspired by {person_era_subculture_work}",
+      "filters": "Use exact entity aliases and primary interviews where possible.",
+      "purpose": "Support a relationship edge with attributable evidence."
+    },
+    {
+      "research_mode": "Reception change",
+      "query_pattern": "{collection_or_item} controversial criticized praised retrospective",
+      "filters": "Split original-date and retrospective searches.",
+      "purpose": "Measure how reception changes over time."
+    },
+    {
+      "research_mode": "Commercial translation",
+      "query_pattern": "{collection_term} retail product description campaign",
+      "filters": "Prioritize official brand and retailer pages.",
+      "purpose": "Map runway/critical language into marketed product language."
+    },
+    {
+      "research_mode": "Source verification",
+      "query_pattern": "\"{exact_phrase}\" {brand_or_collection}",
+      "filters": "Exact phrase with restricted domains/date range.",
+      "purpose": "Confirm attribution and retrieve the original context."
+    }
+  ]
+}

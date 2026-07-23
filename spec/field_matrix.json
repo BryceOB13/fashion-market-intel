@@ -1,0 +1,794 @@
+[
+  {
+    "canonical_field": "Listing ID",
+    "group": "Identity",
+    "availability": {
+      "Grailed": "P",
+      "Vestiaire": "P",
+      "Poshmark": "P",
+      "Depop": "P",
+      "eBay": "O",
+      "StockX": "E",
+      "GOAT": "—",
+      "The RealReal": "P",
+      "Vogue Runway": "—",
+      "Exa": "—",
+      "Wayback": "T",
+      "Reddit": "P"
+    }
+  },
+  {
+    "canonical_field": "Product ID",
+    "group": "Identity",
+    "availability": {
+      "Grailed": "—",
+      "Vestiaire": "—",
+      "Poshmark": "—",
+      "Depop": "—",
+      "eBay": "O",
+      "StockX": "O",
+      "GOAT": "P",
+      "The RealReal": "—",
+      "Vogue Runway": "—",
+      "Exa": "—",
+      "Wayback": "T",
+      "Reddit": "—"
+    }
+  },
+  {
+    "canonical_field": "Variant / size ID",
+    "group": "Identity",
+    "availability": {
+      "Grailed": "—",
+      "Vestiaire": "—",
+      "Poshmark": "—",
+      "Depop": "—",
+      "eBay": "O",
+      "StockX": "O",
+      "GOAT": "P/A",
+      "The RealReal": "—",
+      "Vogue Runway": "—",
+      "Exa": "—",
+      "Wayback": "T",
+      "Reddit": "—"
+    }
+  },
+  {
+    "canonical_field": "Brand / house",
+    "group": "Identity",
+    "availability": {
+      "Grailed": "P",
+      "Vestiaire": "P",
+      "Poshmark": "P",
+      "Depop": "P",
+      "eBay": "O",
+      "StockX": "O",
+      "GOAT": "P",
+      "The RealReal": "P",
+      "Vogue Runway": "P",
+      "Exa": "T",
+      "Wayback": "T",
+      "Reddit": "T"
+    }
+  },
+  {
+    "canonical_field": "Named designer / creative director",
+    "group": "Identity",
+    "availability": {
+      "Grailed": "T",
+      "Vestiaire": "—",
+      "Poshmark": "—",
+      "Depop": "—",
+      "eBay": "T",
+      "StockX": "—",
+      "GOAT": "P",
+      "The RealReal": "P",
+      "Vogue Runway": "P",
+      "Exa": "T",
+      "Wayback": "T",
+      "Reddit": "T"
+    }
+  },
+  {
+    "canonical_field": "Item name / title",
+    "group": "Content",
+    "availability": {
+      "Grailed": "P",
+      "Vestiaire": "P",
+      "Poshmark": "P",
+      "Depop": "P",
+      "eBay": "O",
+      "StockX": "O",
+      "GOAT": "P",
+      "The RealReal": "P",
+      "Vogue Runway": "—",
+      "Exa": "T",
+      "Wayback": "T",
+      "Reddit": "P"
+    }
+  },
+  {
+    "canonical_field": "Description / copy",
+    "group": "Content",
+    "availability": {
+      "Grailed": "P",
+      "Vestiaire": "P",
+      "Poshmark": "P",
+      "Depop": "P",
+      "eBay": "O",
+      "StockX": "O",
+      "GOAT": "P",
+      "The RealReal": "P",
+      "Vogue Runway": "P",
+      "Exa": "O",
+      "Wayback": "T",
+      "Reddit": "P"
+    }
+  },
+  {
+    "canonical_field": "Hashtags / style tags",
+    "group": "Content",
+    "availability": {
+      "Grailed": "P",
+      "Vestiaire": "—",
+      "Poshmark": "P",
+      "Depop": "P",
+      "eBay": "T",
+      "StockX": "—",
+      "GOAT": "—",
+      "The RealReal": "—",
+      "Vogue Runway": "—",
+      "Exa": "O",
+      "Wayback": "T",
+      "Reddit": "P"
+    }
+  },
+  {
+    "canonical_field": "Category",
+    "group": "Taxonomy",
+    "availability": {
+      "Grailed": "P",
+      "Vestiaire": "P",
+      "Poshmark": "P",
+      "Depop": "P",
+      "eBay": "O",
+      "StockX": "O",
+      "GOAT": "P",
+      "The RealReal": "P",
+      "Vogue Runway": "—",
+      "Exa": "T",
+      "Wayback": "T",
+      "Reddit": "—"
+    }
+  },
+  {
+    "canonical_field": "Subcategory",
+    "group": "Taxonomy",
+    "availability": {
+      "Grailed": "P",
+      "Vestiaire": "P",
+      "Poshmark": "P",
+      "Depop": "—",
+      "eBay": "O",
+      "StockX": "O",
+      "GOAT": "P",
+      "The RealReal": "P",
+      "Vogue Runway": "—",
+      "Exa": "T",
+      "Wayback": "T",
+      "Reddit": "—"
+    }
+  },
+  {
+    "canonical_field": "Department / gender",
+    "group": "Taxonomy",
+    "availability": {
+      "Grailed": "P",
+      "Vestiaire": "P",
+      "Poshmark": "P",
+      "Depop": "P",
+      "eBay": "O",
+      "StockX": "O",
+      "GOAT": "—",
+      "The RealReal": "P",
+      "Vogue Runway": "P",
+      "Exa": "T",
+      "Wayback": "T",
+      "Reddit": "P"
+    }
+  },
+  {
+    "canonical_field": "Size",
+    "group": "Attributes",
+    "availability": {
+      "Grailed": "P",
+      "Vestiaire": "P",
+      "Poshmark": "P",
+      "Depop": "P",
+      "eBay": "O",
+      "StockX": "O",
+      "GOAT": "P/A",
+      "The RealReal": "P",
+      "Vogue Runway": "—",
+      "Exa": "—",
+      "Wayback": "T",
+      "Reddit": "—"
+    }
+  },
+  {
+    "canonical_field": "Condition",
+    "group": "Attributes",
+    "availability": {
+      "Grailed": "P",
+      "Vestiaire": "P",
+      "Poshmark": "P",
+      "Depop": "P",
+      "eBay": "O",
+      "StockX": "O",
+      "GOAT": "P",
+      "The RealReal": "P",
+      "Vogue Runway": "—",
+      "Exa": "—",
+      "Wayback": "T",
+      "Reddit": "—"
+    }
+  },
+  {
+    "canonical_field": "Color",
+    "group": "Attributes",
+    "availability": {
+      "Grailed": "P",
+      "Vestiaire": "P",
+      "Poshmark": "P",
+      "Depop": "P",
+      "eBay": "O",
+      "StockX": "O",
+      "GOAT": "P",
+      "The RealReal": "P",
+      "Vogue Runway": "—",
+      "Exa": "—",
+      "Wayback": "T",
+      "Reddit": "—"
+    }
+  },
+  {
+    "canonical_field": "Material / fabrication",
+    "group": "Attributes",
+    "availability": {
+      "Grailed": "T",
+      "Vestiaire": "P",
+      "Poshmark": "T",
+      "Depop": "T",
+      "eBay": "O",
+      "StockX": "O",
+      "GOAT": "P",
+      "The RealReal": "P",
+      "Vogue Runway": "P",
+      "Exa": "T",
+      "Wayback": "T",
+      "Reddit": "P"
+    }
+  },
+  {
+    "canonical_field": "SKU / style code",
+    "group": "Identity",
+    "availability": {
+      "Grailed": "—",
+      "Vestiaire": "P",
+      "Poshmark": "—",
+      "Depop": "—",
+      "eBay": "O",
+      "StockX": "O",
+      "GOAT": "P",
+      "The RealReal": "—",
+      "Vogue Runway": "—",
+      "Exa": "—",
+      "Wayback": "T",
+      "Reddit": "—"
+    }
+  },
+  {
+    "canonical_field": "Collection / season claim",
+    "group": "Collection",
+    "availability": {
+      "Grailed": "T",
+      "Vestiaire": "P",
+      "Poshmark": "T",
+      "Depop": "T",
+      "eBay": "T",
+      "StockX": "O",
+      "GOAT": "—",
+      "The RealReal": "P",
+      "Vogue Runway": "P",
+      "Exa": "O",
+      "Wayback": "T",
+      "Reddit": "P"
+    }
+  },
+  {
+    "canonical_field": "Listed / online-since date",
+    "group": "Lifecycle",
+    "availability": {
+      "Grailed": "T",
+      "Vestiaire": "P",
+      "Poshmark": "T",
+      "Depop": "T",
+      "eBay": "O",
+      "StockX": "E",
+      "GOAT": "—",
+      "The RealReal": "—",
+      "Vogue Runway": "P",
+      "Exa": "O",
+      "Wayback": "T",
+      "Reddit": "P"
+    }
+  },
+  {
+    "canonical_field": "Updated / bumped date",
+    "group": "Lifecycle",
+    "availability": {
+      "Grailed": "P",
+      "Vestiaire": "—",
+      "Poshmark": "P",
+      "Depop": "T",
+      "eBay": "O",
+      "StockX": "O",
+      "GOAT": "—",
+      "The RealReal": "—",
+      "Vogue Runway": "—",
+      "Exa": "—",
+      "Wayback": "T",
+      "Reddit": "P"
+    }
+  },
+  {
+    "canonical_field": "Sold date",
+    "group": "Lifecycle",
+    "availability": {
+      "Grailed": "—",
+      "Vestiaire": "—",
+      "Poshmark": "—",
+      "Depop": "E",
+      "eBay": "E",
+      "StockX": "E",
+      "GOAT": "—",
+      "The RealReal": "—",
+      "Vogue Runway": "—",
+      "Exa": "—",
+      "Wayback": "T",
+      "Reddit": "P"
+    }
+  },
+  {
+    "canonical_field": "Active / sold status",
+    "group": "Lifecycle",
+    "availability": {
+      "Grailed": "P",
+      "Vestiaire": "P",
+      "Poshmark": "P",
+      "Depop": "P",
+      "eBay": "O",
+      "StockX": "O",
+      "GOAT": "P",
+      "The RealReal": "P",
+      "Vogue Runway": "—",
+      "Exa": "—",
+      "Wayback": "T",
+      "Reddit": "—"
+    }
+  },
+  {
+    "canonical_field": "Asking price",
+    "group": "Price",
+    "availability": {
+      "Grailed": "P",
+      "Vestiaire": "P",
+      "Poshmark": "P",
+      "Depop": "P",
+      "eBay": "O",
+      "StockX": "E",
+      "GOAT": "P/A",
+      "The RealReal": "P",
+      "Vogue Runway": "—",
+      "Exa": "—",
+      "Wayback": "T",
+      "Reddit": "—"
+    }
+  },
+  {
+    "canonical_field": "Original / retail price",
+    "group": "Price",
+    "availability": {
+      "Grailed": "P",
+      "Vestiaire": "P",
+      "Poshmark": "P",
+      "Depop": "T",
+      "eBay": "T",
+      "StockX": "—",
+      "GOAT": "—",
+      "The RealReal": "P",
+      "Vogue Runway": "—",
+      "Exa": "—",
+      "Wayback": "T",
+      "Reddit": "—"
+    }
+  },
+  {
+    "canonical_field": "Sold price",
+    "group": "Price",
+    "availability": {
+      "Grailed": "P",
+      "Vestiaire": "P",
+      "Poshmark": "P",
+      "Depop": "E",
+      "eBay": "E",
+      "StockX": "E",
+      "GOAT": "—",
+      "The RealReal": "—",
+      "Vogue Runway": "—",
+      "Exa": "—",
+      "Wayback": "T",
+      "Reddit": "—"
+    }
+  },
+  {
+    "canonical_field": "Shipping price",
+    "group": "Price",
+    "availability": {
+      "Grailed": "P",
+      "Vestiaire": "—",
+      "Poshmark": "P",
+      "Depop": "P",
+      "eBay": "O",
+      "StockX": "—",
+      "GOAT": "—",
+      "The RealReal": "—",
+      "Vogue Runway": "—",
+      "Exa": "—",
+      "Wayback": "T",
+      "Reddit": "—"
+    }
+  },
+  {
+    "canonical_field": "Currency",
+    "group": "Price",
+    "availability": {
+      "Grailed": "P",
+      "Vestiaire": "P",
+      "Poshmark": "P",
+      "Depop": "P",
+      "eBay": "O",
+      "StockX": "O",
+      "GOAT": "P",
+      "The RealReal": "P",
+      "Vogue Runway": "—",
+      "Exa": "—",
+      "Wayback": "T",
+      "Reddit": "—"
+    }
+  },
+  {
+    "canonical_field": "Lowest ask",
+    "group": "Market",
+    "availability": {
+      "Grailed": "—",
+      "Vestiaire": "—",
+      "Poshmark": "—",
+      "Depop": "—",
+      "eBay": "—",
+      "StockX": "O",
+      "GOAT": "P/A",
+      "The RealReal": "—",
+      "Vogue Runway": "—",
+      "Exa": "—",
+      "Wayback": "T",
+      "Reddit": "—"
+    }
+  },
+  {
+    "canonical_field": "Highest bid",
+    "group": "Market",
+    "availability": {
+      "Grailed": "—",
+      "Vestiaire": "—",
+      "Poshmark": "—",
+      "Depop": "—",
+      "eBay": "—",
+      "StockX": "O",
+      "GOAT": "P/A",
+      "The RealReal": "—",
+      "Vogue Runway": "—",
+      "Exa": "—",
+      "Wayback": "T",
+      "Reddit": "—"
+    }
+  },
+  {
+    "canonical_field": "Exact transaction event",
+    "group": "Market",
+    "availability": {
+      "Grailed": "—",
+      "Vestiaire": "—",
+      "Poshmark": "—",
+      "Depop": "E",
+      "eBay": "E",
+      "StockX": "E",
+      "GOAT": "—",
+      "The RealReal": "—",
+      "Vogue Runway": "—",
+      "Exa": "—",
+      "Wayback": "T",
+      "Reddit": "—"
+    }
+  },
+  {
+    "canonical_field": "Seller ID / handle",
+    "group": "Seller",
+    "availability": {
+      "Grailed": "P",
+      "Vestiaire": "P",
+      "Poshmark": "P",
+      "Depop": "P",
+      "eBay": "O",
+      "StockX": "E",
+      "GOAT": "—",
+      "The RealReal": "—",
+      "Vogue Runway": "—",
+      "Exa": "—",
+      "Wayback": "T",
+      "Reddit": "P"
+    }
+  },
+  {
+    "canonical_field": "Seller type",
+    "group": "Seller",
+    "availability": {
+      "Grailed": "—",
+      "Vestiaire": "P",
+      "Poshmark": "—",
+      "Depop": "—",
+      "eBay": "T",
+      "StockX": "E",
+      "GOAT": "—",
+      "The RealReal": "—",
+      "Vogue Runway": "—",
+      "Exa": "—",
+      "Wayback": "T",
+      "Reddit": "—"
+    }
+  },
+  {
+    "canonical_field": "Seller location / region",
+    "group": "Seller",
+    "availability": {
+      "Grailed": "P",
+      "Vestiaire": "P",
+      "Poshmark": "P",
+      "Depop": "P",
+      "eBay": "O",
+      "StockX": "E",
+      "GOAT": "—",
+      "The RealReal": "—",
+      "Vogue Runway": "—",
+      "Exa": "—",
+      "Wayback": "T",
+      "Reddit": "T"
+    }
+  },
+  {
+    "canonical_field": "Seller metrics",
+    "group": "Seller",
+    "availability": {
+      "Grailed": "P",
+      "Vestiaire": "P",
+      "Poshmark": "P",
+      "Depop": "P",
+      "eBay": "O",
+      "StockX": "E",
+      "GOAT": "—",
+      "The RealReal": "—",
+      "Vogue Runway": "—",
+      "Exa": "—",
+      "Wayback": "T",
+      "Reddit": "P"
+    }
+  },
+  {
+    "canonical_field": "Likes / saves",
+    "group": "Engagement",
+    "availability": {
+      "Grailed": "—",
+      "Vestiaire": "—",
+      "Poshmark": "P",
+      "Depop": "—",
+      "eBay": "T",
+      "StockX": "—",
+      "GOAT": "—",
+      "The RealReal": "—",
+      "Vogue Runway": "—",
+      "Exa": "—",
+      "Wayback": "T",
+      "Reddit": "P"
+    }
+  },
+  {
+    "canonical_field": "Comments",
+    "group": "Engagement",
+    "availability": {
+      "Grailed": "—",
+      "Vestiaire": "—",
+      "Poshmark": "P",
+      "Depop": "—",
+      "eBay": "T",
+      "StockX": "—",
+      "GOAT": "—",
+      "The RealReal": "—",
+      "Vogue Runway": "—",
+      "Exa": "—",
+      "Wayback": "T",
+      "Reddit": "P"
+    }
+  },
+  {
+    "canonical_field": "Images",
+    "group": "Evidence",
+    "availability": {
+      "Grailed": "P",
+      "Vestiaire": "P",
+      "Poshmark": "P",
+      "Depop": "P",
+      "eBay": "O",
+      "StockX": "O",
+      "GOAT": "P",
+      "The RealReal": "P",
+      "Vogue Runway": "P",
+      "Exa": "O",
+      "Wayback": "T",
+      "Reddit": "—"
+    }
+  },
+  {
+    "canonical_field": "Measurements",
+    "group": "Attributes",
+    "availability": {
+      "Grailed": "T",
+      "Vestiaire": "P",
+      "Poshmark": "T",
+      "Depop": "T",
+      "eBay": "O",
+      "StockX": "O",
+      "GOAT": "—",
+      "The RealReal": "P",
+      "Vogue Runway": "P",
+      "Exa": "T",
+      "Wayback": "T",
+      "Reddit": "T"
+    }
+  },
+  {
+    "canonical_field": "Review / editorial text",
+    "group": "Cultural",
+    "availability": {
+      "Grailed": "—",
+      "Vestiaire": "—",
+      "Poshmark": "—",
+      "Depop": "—",
+      "eBay": "—",
+      "StockX": "—",
+      "GOAT": "—",
+      "The RealReal": "—",
+      "Vogue Runway": "P",
+      "Exa": "O",
+      "Wayback": "T",
+      "Reddit": "P"
+    }
+  },
+  {
+    "canonical_field": "Review author",
+    "group": "Cultural",
+    "availability": {
+      "Grailed": "—",
+      "Vestiaire": "—",
+      "Poshmark": "—",
+      "Depop": "—",
+      "eBay": "—",
+      "StockX": "—",
+      "GOAT": "—",
+      "The RealReal": "—",
+      "Vogue Runway": "P",
+      "Exa": "O",
+      "Wayback": "T",
+      "Reddit": "P"
+    }
+  },
+  {
+    "canonical_field": "Publication date",
+    "group": "Cultural",
+    "availability": {
+      "Grailed": "—",
+      "Vestiaire": "—",
+      "Poshmark": "P",
+      "Depop": "—",
+      "eBay": "—",
+      "StockX": "—",
+      "GOAT": "—",
+      "The RealReal": "—",
+      "Vogue Runway": "P",
+      "Exa": "O",
+      "Wayback": "T",
+      "Reddit": "P"
+    }
+  },
+  {
+    "canonical_field": "Inspiration / references",
+    "group": "Cultural",
+    "availability": {
+      "Grailed": "T",
+      "Vestiaire": "T",
+      "Poshmark": "T",
+      "Depop": "T",
+      "eBay": "T",
+      "StockX": "T",
+      "GOAT": "T",
+      "The RealReal": "T",
+      "Vogue Runway": "P",
+      "Exa": "O",
+      "Wayback": "T",
+      "Reddit": "P"
+    }
+  },
+  {
+    "canonical_field": "Reception / controversy",
+    "group": "Cultural",
+    "availability": {
+      "Grailed": "T",
+      "Vestiaire": "—",
+      "Poshmark": "P",
+      "Depop": "—",
+      "eBay": "—",
+      "StockX": "—",
+      "GOAT": "—",
+      "The RealReal": "—",
+      "Vogue Runway": "P",
+      "Exa": "O",
+      "Wayback": "T",
+      "Reddit": "P"
+    }
+  },
+  {
+    "canonical_field": "Later retrospective / resurgence evidence",
+    "group": "Cultural",
+    "availability": {
+      "Grailed": "T",
+      "Vestiaire": "—",
+      "Poshmark": "P",
+      "Depop": "—",
+      "eBay": "—",
+      "StockX": "—",
+      "GOAT": "—",
+      "The RealReal": "—",
+      "Vogue Runway": "P",
+      "Exa": "O",
+      "Wayback": "T",
+      "Reddit": "P"
+    }
+  },
+  {
+    "canonical_field": "Timestamped raw evidence",
+    "group": "Evidence",
+    "availability": {
+      "Grailed": "P",
+      "Vestiaire": "P",
+      "Poshmark": "P",
+      "Depop": "P",
+      "eBay": "O",
+      "StockX": "O",
+      "GOAT": "P",
+      "The RealReal": "P",
+      "Vogue Runway": "P",
+      "Exa": "O",
+      "Wayback": "P",
+      "Reddit": "P"
+    }
+  }
+]

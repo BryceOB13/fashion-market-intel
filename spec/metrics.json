@@ -1,0 +1,128 @@
+[
+  {
+    "metric": "Active supply",
+    "definition": "COUNT(DISTINCT listing_id) where status='active'",
+    "grain": "entity/collection/item × region × period",
+    "interpretation": "Supply/interest",
+    "point_in_time_rule": "Use the latest snapshot per listing inside each as-of period."
+  },
+  {
+    "metric": "Sold volume",
+    "definition": "SUM(quantity) from explicit sale events",
+    "grain": "entity/collection/item × region × period",
+    "interpretation": "Demand",
+    "point_in_time_rule": "Exclude sold-status rows without a supported sale event."
+  },
+  {
+    "metric": "Sell-through",
+    "definition": "sold units / (opening active inventory + new listings)",
+    "grain": "cohort × region × period",
+    "interpretation": "Demand versus supply",
+    "point_in_time_rule": "Use listing cohorts and consistent observation coverage."
+  },
+  {
+    "metric": "Median sold price",
+    "definition": "MEDIAN(sold_price converted to base currency)",
+    "grain": "cohort × region × period",
+    "interpretation": "Realized value",
+    "point_in_time_rule": "Stratify by condition and size where sample permits."
+  },
+  {
+    "metric": "Price velocity",
+    "definition": "Robust slope of LN(sold_price) over event time",
+    "grain": "entity/collection/item × rolling window",
+    "interpretation": "Appreciation",
+    "point_in_time_rule": "Require minimum sales; winsorize or use robust regression."
+  },
+  {
+    "metric": "Ask–sale spread",
+    "definition": "(median current ask - median recent sale) / median recent sale",
+    "grain": "entity/item × region × as-of date",
+    "interpretation": "Market microstructure",
+    "point_in_time_rule": "Match condition/size cohorts and never use future sales."
+  },
+  {
+    "metric": "Volatility",
+    "definition": "Robust dispersion of log returns or sold prices",
+    "grain": "entity/item × rolling window",
+    "interpretation": "Risk",
+    "point_in_time_rule": "Prefer MAD or realized volatility with sample-size flag."
+  },
+  {
+    "metric": "Inventory age",
+    "definition": "Median(as_of_date - listed_at) for active inventory",
+    "grain": "entity/collection × region × as-of date",
+    "interpretation": "Liquidity",
+    "point_in_time_rule": "Carry timestamp precision and exclude unknown listed dates."
+  },
+  {
+    "metric": "Volume acceleration",
+    "definition": "Current log-volume growth minus prior-window log-volume growth",
+    "grain": "entity × as-of date",
+    "interpretation": "Breakout component",
+    "point_in_time_rule": "Use equal-length trailing windows."
+  },
+  {
+    "metric": "Price acceleration",
+    "definition": "Change in price velocity versus prior trailing window",
+    "grain": "entity × as-of date",
+    "interpretation": "Breakout component",
+    "point_in_time_rule": "Require stable sample and condition controls."
+  },
+  {
+    "metric": "Term momentum",
+    "definition": "EWMA(term mentions) standardized against its own trailing baseline",
+    "grain": "term × channel × as-of date",
+    "interpretation": "Language movement",
+    "point_in_time_rule": "Compute separately by channel before fusion."
+  },
+  {
+    "metric": "Term diffusion",
+    "definition": "Share of channels/sources using a term plus adoption-rate change",
+    "grain": "term × as-of date",
+    "interpretation": "Cultural spread",
+    "point_in_time_rule": "Preserve exact phrase and normalized concept series."
+  },
+  {
+    "metric": "Collection attribution",
+    "definition": "Calibrated probability a listing/document belongs to a collection",
+    "grain": "object × candidate collection",
+    "interpretation": "Entity resolution",
+    "point_in_time_rule": "Combine exact codes, text evidence, source metadata and optional image similarity."
+  },
+  {
+    "metric": "Resurgence score",
+    "definition": "Joint standardized price, sales, sell-through, term and chatter acceleration after a dormant baseline",
+    "grain": "entity/collection × region × as-of date",
+    "interpretation": "Archive revival",
+    "point_in_time_rule": "Require an earlier historical association and minimum dormancy."
+  },
+  {
+    "metric": "Breakout score",
+    "definition": "Weighted price acceleration + volume acceleration + sell-through shift + chatter acceleration",
+    "grain": "entity × as-of date",
+    "interpretation": "Current breakout",
+    "point_in_time_rule": "Weights chosen on training window; evaluate forward only."
+  },
+  {
+    "metric": "Lead/lag",
+    "definition": "Lag maximizing cross-correlation or predictive lift between two point-in-time signals",
+    "grain": "entity × signal pair × as-of date",
+    "interpretation": "Channel ordering",
+    "point_in_time_rule": "Report sample count, confidence interval and multiple-testing control."
+  },
+  {
+    "metric": "Controversy-to-adoption lag",
+    "definition": "Time from first supported controversy evidence to sustained adoption threshold",
+    "grain": "collection/entity",
+    "interpretation": "Reception evolution",
+    "point_in_time_rule": "Keep negative, positive and neutral stance series separate."
+  },
+  {
+    "metric": "Influence centrality",
+    "definition": "Evidence-weighted degree/PageRank-like score over time-valid relationships",
+    "grain": "entity × as-of date",
+    "interpretation": "Influence network",
+    "point_in_time_rule": "Edge confidence and temporal validity affect weights."
+  }
+]

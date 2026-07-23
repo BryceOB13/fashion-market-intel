@@ -1,0 +1,98 @@
+[
+  {
+    "layer": "Analytical core",
+    "technology": "DuckDB + partitioned Parquet",
+    "recommendation": "Keep",
+    "why_it_fits": "Fast in-process OLAP; direct Parquet queries with projection/filter pushdown.",
+    "primary_responsibility": "All canonical facts, dimensions, marts and backtests.",
+    "implementation_note": "Source of truth."
+  },
+  {
+    "layer": "Versioned lake metadata",
+    "technology": "DuckLake",
+    "recommendation": "Add selectively",
+    "why_it_fits": "Adds snapshots and schema-version history while data remains in open files.",
+    "primary_responsibility": "Reproducible as-of datasets, rebuilds and audits.",
+    "implementation_note": "Optional until concurrent writers or dataset versioning become painful."
+  },
+  {
+    "layer": "Multimodal retrieval",
+    "technology": "LanceDB + DuckDB-Lance",
+    "recommendation": "Recommended differentiator",
+    "why_it_fits": "Hybrid full-text/vector search and multimodal embeddings with a direct DuckDB integration.",
+    "primary_responsibility": "Find conceptually similar items, looks, reviews and listing language across text and images.",
+    "implementation_note": null
+  },
+  {
+    "layer": "LLM inside analytics",
+    "technology": "FlockMTL",
+    "recommendation": "Recommended research layer",
+    "why_it_fits": "Runs structured LLM extraction, filtering, embedding and reranking from DuckDB SQL.",
+    "primary_responsibility": "Batch extraction of terms, relationships, stance and candidate collection links.",
+    "implementation_note": "Experimental; pin versions and benchmark against an external pipeline."
+  },
+  {
+    "layer": "LLM program optimization",
+    "technology": "DSPy",
+    "recommendation": "Add",
+    "why_it_fits": "Defines typed LLM programs and optimizes them against explicit metrics.",
+    "primary_responsibility": "Entity extraction, query rewriting, evidence grading and answer synthesis.",
+    "implementation_note": "Keeps prompts eval-driven rather than hand-tuned."
+  },
+  {
+    "layer": "Agent runtime",
+    "technology": "LangGraph",
+    "recommendation": "Add",
+    "why_it_fits": "Durable, stateful workflow with checkpoints and human-review interrupts.",
+    "primary_responsibility": "Routes user questions through SQL, semantic retrieval, Exa, validation and cited response generation.",
+    "implementation_note": "Do not let the agent execute unrestricted SQL or arbitrary network calls."
+  },
+  {
+    "layer": "Open-web evidence",
+    "technology": "Exa Search + Contents",
+    "recommendation": "Add",
+    "why_it_fits": "Domain/date-filtered search plus document contents and metadata.",
+    "primary_responsibility": "Find contemporaneous reviews, first-party language, later retrospectives and influence evidence.",
+    "implementation_note": "Persist query manifest, request ID, URLs and publication dates."
+  },
+  {
+    "layer": "Orchestration",
+    "technology": "Dagster",
+    "recommendation": "Add",
+    "why_it_fits": "Asset lineage, partitions, freshness, tests, backfills and observability.",
+    "primary_responsibility": "Runs capture, normalization, embeddings, entity linking, marts and evals as assets.",
+    "implementation_note": "Stronger data-product story than ad-hoc cron."
+  },
+  {
+    "layer": "SQL safety",
+    "technology": "SQLGlot",
+    "recommendation": "Add",
+    "why_it_fits": "Parses DuckDB SQL into an inspectable AST.",
+    "primary_responsibility": "Allowlist tables/functions, inject row limits, reject writes and log the final query.",
+    "implementation_note": "Required for natural-language-to-SQL."
+  },
+  {
+    "layer": "Service layer",
+    "technology": "FastAPI",
+    "recommendation": "Keep/add",
+    "why_it_fits": "Typed API surface for queries, evidence, signals and agent tools.",
+    "primary_responsibility": "Stable boundary for Streamlit, MCP or other clients.",
+    "implementation_note": "Expose task-specific endpoints rather than raw database access."
+  },
+  {
+    "layer": "Research interface",
+    "technology": "Streamlit",
+    "recommendation": "Keep",
+    "why_it_fits": "Fast analyst UI for watchlists, cited evidence, query results and drill-downs.",
+    "primary_responsibility": "Signal cards, collection timelines, term curves and SQL/evidence panels.",
+    "implementation_note": "Preserve the existing watchlist experience."
+  },
+  {
+    "layer": "Graph analytics",
+    "technology": "DuckPGQ",
+    "recommendation": "Prototype only",
+    "why_it_fits": "SQL/PGQ paths and graph patterns over DuckDB relationship tables.",
+    "primary_responsibility": "Influence paths and repeated reference patterns.",
+    "implementation_note": "Community extension under active development; keep relational edge tables as the portable source."
+  }
+]

@@ -1,0 +1,86 @@
+{
+  "research_questions": [
+    {
+      "research_question": "Archive resurgence",
+      "what_it_asks": "Which historical collections, garments, treatments, proportions or references are returning to attention and demand?",
+      "required_output": "Collection and entity momentum by event time, with evidence from listings, sales, social discourse and the web."
+    },
+    {
+      "research_question": "Language diffusion",
+      "what_it_asks": "Which marketing or critical terms move from collection coverage into community language and then seller/listing language?",
+      "required_output": "Term adoption curves and cross-channel lead/lag."
+    },
+    {
+      "research_question": "Reception to adoption",
+      "what_it_asks": "Which ideas were praised, rejected or controversial at release, and how did later adoption change?",
+      "required_output": "Temporal stance mix, controversy-to-adoption lag and current market response."
+    },
+    {
+      "research_question": "Market shift",
+      "what_it_asks": "Which brands, collections, items or silhouettes are experiencing joint price and volume acceleration?",
+      "required_output": "No-lookahead breakout and resurgence scores."
+    },
+    {
+      "research_question": "Supply versus demand",
+      "what_it_asks": "Is a move driven by more inventory, faster sell-through, higher realized prices, bid/ask pressure or all of them?",
+      "required_output": "Separate listing supply, market quotes and explicit sales."
+    },
+    {
+      "research_question": "Influence network",
+      "what_it_asks": "Which designers, eras, subcultures, materials, techniques and references are connected across collections?",
+      "required_output": "Evidence-backed entity and relationship graph."
+    },
+    {
+      "research_question": "Regional movement",
+      "what_it_asks": "Where is an archive reference or item class accelerating first?",
+      "required_output": "Region-indexed signals with comparable currency and condition cohorts."
+    },
+    {
+      "research_question": "Natural-language research",
+      "what_it_asks": "Can a user ask a fashion-market question without knowing the schema?",
+      "required_output": "A cited answer plus reproducible SQL, filters, evidence and confidence."
+    }
+  ],
+  "data_products": [
+    {
+      "data_product": "Collection Resurgence Index",
+      "purpose": "Ranks collections and archive eras by renewed price, sales, listing, chatter and evidence momentum. | Grain: collection_id × region × day/week",
+      "grain": null
+    },
+    {
+      "data_product": "Term Diffusion Curve",
+      "purpose": "Tracks a phrase from first-party/editorial use through Reddit and resale listings. | Grain: term_id × channel × day/week",
+      "grain": null
+    },
+    {
+      "data_product": "Market Microstructure Panel",
+      "purpose": "Last sale, median ask, spread, volume, volatility, sell-through and inventory age. | Grain: item/collection/silhouette × region × day",
+      "grain": null
+    },
+    {
+      "data_product": "Reception Timeline",
+      "purpose": "Separates contemporaneous praise/criticism/controversy from later retrospective adoption. | Grain: collection/entity × evidence time",
+      "grain": null
+    },
+    {
+      "data_product": "Influence Graph",
+      "purpose": "Connects designers, collections, eras, references, techniques, treatments, materials and items. | Grain: evidence-backed node/edge",
+      "grain": null
+    },
+    {
+      "data_product": "Lead/Lag Monitor",
+      "purpose": "Measures whether social or editorial signals precede resale breakouts. | Grain: signal pair × horizon × as-of date",
+      "grain": null
+    },
+    {
+      "data_product": "Research Assistant",
+      "purpose": "Translates a question into entity resolution, SQL, semantic retrieval and Exa research. | Grain: one cited, reproducible answer",
+      "grain": null
+    },
+    {
+      "data_product": "Watchlist Cards",
+      "purpose": "Surfaces high-confidence breakouts, resurgences and conflicting evidence. | Grain: entity/collection × evaluation date",
+      "grain": null
+    }
+  ]
+}

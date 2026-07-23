@@ -1,0 +1,310 @@
+[
+  {
+    "source": "Grailed active example",
+    "type": "Public listing page",
+    "url": "https://www.grailed.com/listings/94381164-palace-palace-posh-knit-navy",
+    "verified_contribution": "Representative active-page fields: brand, title, size, condition, location, price/shipping, description, posted/bumped text and ID.",
+    "reviewed": "2026-07-22"
+  },
+  {
+    "source": "Grailed sold example",
+    "type": "Public listing page",
+    "url": "https://www.grailed.com/listings/57328985-dior-dior-mirror-jeans",
+    "verified_contribution": "Representative sold state and sold price.",
+    "reviewed": "2026-07-22"
+  },
+  {
+    "source": "Grailed Listing FAQ",
+    "type": "Official support",
+    "url": "https://support.grailed.com/hc/en-us/articles/30299286841101-Listing-FAQ",
+    "verified_contribution": "Official listing behavior/support context.",
+    "reviewed": "2026-07-22"
+  },
+  {
+    "source": "Grailed sold workflow",
+    "type": "Official support",
+    "url": "https://support.grailed.com/hc/en-us/articles/30298942151949-I-just-sold-an-item-on-Grailed-what-s-next",
+    "verified_contribution": "Seller-side sold workflow context.",
+    "reviewed": "2026-07-22"
+  },
+  {
+    "source": "Grailed listing deletion",
+    "type": "Official support",
+    "url": "https://support.grailed.com/hc/en-us/articles/44212852375821-Listing-Deletion",
+    "verified_contribution": "Deletion/retention caveat.",
+    "reviewed": "2026-07-22"
+  },
+  {
+    "source": "Vestiaire active example",
+    "type": "Public listing page",
+    "url": "https://us.vestiairecollective.com/women-clothing/dresses/mara-hoffman/orange-cotton-mara-hoffman-dress-47547234.shtml",
+    "verified_contribution": "Active listing fields including Online since, seller/location, price and attributes.",
+    "reviewed": "2026-07-22"
+  },
+  {
+    "source": "Vestiaire sold example",
+    "type": "Public listing page",
+    "url": "https://us.vestiairecollective.com/women-clothing/jackets/jean-paul-gaultier/multicolour-wool-jean-paul-gaultier-jacket-39834051.shtml",
+    "verified_contribution": "Sold price and rich item metadata; exact sold date not observed.",
+    "reviewed": "2026-07-22"
+  },
+  {
+    "source": "Poshmark active example",
+    "type": "Public listing page",
+    "url": "https://poshmark.com/listing/Moschino-Womens-Designer-Jacket-Size-M-EXCELLENT-Condition-65d7dca981078a44e0dc66ac",
+    "verified_contribution": "Active item price, original price, size, category, color, seller/location and seller metrics.",
+    "reviewed": "2026-07-22"
+  },
+  {
+    "source": "Poshmark sold example",
+    "type": "Public listing page",
+    "url": "https://poshmark.com/listing/TORY-BURCH-Sargent-pepper-distressed-leather-jacket-in-gunmetal-sizeM-6510bdbcc9a228f397986fe8",
+    "verified_contribution": "Explicit sold state and displayed price.",
+    "reviewed": "2026-07-22"
+  },
+  {
+    "source": "Depop active example",
+    "type": "Public product page",
+    "url": "https://www.depop.com/products/example-seller-condition-brand-new-with-tags-0000/",
+    "verified_contribution": "Representative listing, seller and shipping fields.",
+    "reviewed": "2026-07-22"
+  },
+  {
+    "source": "Depop sales download",
+    "type": "Official support",
+    "url": "https://depophelp.zendesk.com/hc/en-gb/articles/360039263713-How-to-use-your-sales-download",
+    "verified_contribution": "Authorized seller CSV with date, buyer username, item description, quantity, pricing, fees and shipping information.",
+    "reviewed": "2026-07-22"
+  },
+  {
+    "source": "eBay Browse API",
+    "type": "Official developer docs",
+    "url": "https://developer.ebay.com/api-docs/buy/api-browse.html",
+    "verified_contribution": "Official active item search/detail surface.",
+    "reviewed": "2026-07-22"
+  },
+  {
+    "source": "eBay Item type",
+    "type": "Official developer docs",
+    "url": "https://developer.ebay.com/api-docs/buy/browse/types/gct%3AItem",
+    "verified_contribution": "Official item response fields.",
+    "reviewed": "2026-07-22"
+  },
+  {
+    "source": "eBay Browse filters",
+    "type": "Official developer docs",
+    "url": "https://developer.ebay.com/api-docs/buy/static/ref-buy-browse-filters.html",
+    "verified_contribution": "Official filtering and Marketplace Insights restriction note.",
+    "reviewed": "2026-07-22"
+  },
+  {
+    "source": "eBay Feed API",
+    "type": "Official developer docs",
+    "url": "https://developer.ebay.com/api-docs/buy/api-feed_beta.html",
+    "verified_contribution": "Official active fixed-price feeds.",
+    "reviewed": "2026-07-22"
+  },
+  {
+    "source": "StockX getting started",
+    "type": "Official developer docs",
+    "url": "https://developer.stockx.com/portal/getting-started",
+    "verified_contribution": "Developer approval and API setup.",
+    "reviewed": "2026-07-22"
+  },
+  {
+    "source": "StockX API reference",
+    "type": "Official developer docs",
+    "url": "https://developer.stockx.com/portal/api-reference",
+    "verified_contribution": "Catalog, listings, orders and market-data response fields.",
+    "reviewed": "2026-07-22"
+  },
+  {
+    "source": "StockX release notes",
+    "type": "Official developer docs",
+    "url": "https://developer.stockx.com/portal/release-notes",
+    "verified_contribution": "Order-history and market-data changes.",
+    "reviewed": "2026-07-22"
+  },
+  {
+    "source": "GOAT product example",
+    "type": "Public product page",
+    "url": "https://www.goat.com/sneakers/air-jordan-1-mid-bg-speckle-554725-049",
+    "verified_contribution": "Product identity/taxonomy, SKU, nickname, colorway, main color, material, technology, category, designer, retail/reference metadata and buyer-offer bounds. Live size/condition asks require the separate buy_bar_data response.",
+    "reviewed": "2026-08-04"
+  },
+  {
+    "source": "GOAT listing workflow",
+    "type": "Official support",
+    "url": "https://support.goat.com/hc/en-us/articles/115004771108-How-do-I-submit-items-to-be-listed-for-sale",
+    "verified_contribution": "Seller submission inputs: SKU, condition, price and photos.",
+    "reviewed": "2026-07-22"
+  },
+  {
+    "source": "GOAT edit workflow",
+    "type": "Official support",
+    "url": "https://support.goat.com/hc/en-us/articles/115004608567-How-do-I-edit-my-submissions",
+    "verified_contribution": "Editable size, condition, price, photos and defects.",
+    "reviewed": "2026-07-22"
+  },
+  {
+    "source": "The RealReal active example",
+    "type": "Public product page",
+    "url": "https://www.therealreal.com/products/women/clothing/jackets/chanel-2023-tweed-w-tags-w-tags-t0ozq",
+    "verified_contribution": "Collection, designer, look number, attributes, price, size and condition.",
+    "reviewed": "2026-07-22"
+  },
+  {
+    "source": "The RealReal sold example",
+    "type": "Public product page",
+    "url": "https://www.therealreal.com/products/details/jewelry/cufflinks/hermes-horsebit-cufflinks-fldzh",
+    "verified_contribution": "Sold state, price, item number, materials, measurements and condition.",
+    "reviewed": "2026-07-22"
+  },
+  {
+    "source": "Vogue Rick Owens FW04",
+    "type": "Public collection review",
+    "url": "https://www.vogue.com/fashion-shows/fall-2004-ready-to-wear/rick-owens",
+    "verified_contribution": "Contemporaneous review with core look, silhouettes, materials, positive/negative reception and business context.",
+    "reviewed": "2026-07-22"
+  },
+  {
+    "source": "Vogue Margiela FW06",
+    "type": "Public collection review",
+    "url": "https://www.vogue.com/fashion-shows/fall-2006-ready-to-wear/maison-martin-margiela",
+    "verified_contribution": "Contemporaneous review with inspirations, transformations, silhouettes, materials and reception.",
+    "reviewed": "2026-07-22"
+  },
+  {
+    "source": "Exa Search",
+    "type": "Official API docs",
+    "url": "https://exa.ai/docs/reference/search",
+    "verified_contribution": "Search results, date/domain filters, content options, output schema, request and cost metadata.",
+    "reviewed": "2026-07-22"
+  },
+  {
+    "source": "Exa Contents",
+    "type": "Official API docs",
+    "url": "https://exa.ai/docs/reference/get-contents",
+    "verified_contribution": "Full-page text, highlights, summary and metadata retrieval.",
+    "reviewed": "2026-07-22"
+  },
+  {
+    "source": "Playwright emulation",
+    "type": "Official docs",
+    "url": "https://playwright.dev/docs/emulation",
+    "verified_contribution": "Locale, timezone, viewport, color scheme and other deterministic context settings.",
+    "reviewed": "2026-07-22"
+  },
+  {
+    "source": "Playwright Page API",
+    "type": "Official docs",
+    "url": "https://playwright.dev/docs/api/class-page",
+    "verified_contribution": "Navigation, locators, page content and screenshot capabilities.",
+    "reviewed": "2026-07-22"
+  },
+  {
+    "source": "Playwright browsers",
+    "type": "Official docs",
+    "url": "https://playwright.dev/docs/browsers",
+    "verified_contribution": "Browser binaries, installation and version management.",
+    "reviewed": "2026-07-22"
+  },
+  {
+    "source": "Wayback API",
+    "type": "Official archive help",
+    "url": "https://archive.org/help/wayback_api.php",
+    "verified_contribution": "Archived snapshot lookup/replay context.",
+    "reviewed": "2026-07-22"
+  },
+  {
+    "source": "DuckDB Parquet",
+    "type": "Official documentation",
+    "url": "https://duckdb.org/docs/lts/data/parquet/overview",
+    "verified_contribution": "Projection and filter pushdown when querying Parquet directly.",
+    "reviewed": "2026-07-22"
+  },
+  {
+    "source": "DuckLake snapshots",
+    "type": "Official documentation",
+    "url": "https://ducklake.select/docs/stable/duckdb/usage/snapshots",
+    "verified_contribution": "Versioned snapshots for data and schema changes without introducing a warehouse.",
+    "reviewed": "2026-07-22"
+  },
+  {
+    "source": "LanceDB overview",
+    "type": "Official documentation",
+    "url": "https://docs.lancedb.com/",
+    "verified_contribution": "Multimodal data, metadata and embeddings in one system with vector, full-text, hybrid and SQL search.",
+    "reviewed": "2026-07-22"
+  },
+  {
+    "source": "LanceDB + DuckDB",
+    "type": "Official documentation",
+    "url": "https://docs.lancedb.com/integrations/data/duckdb",
+    "verified_contribution": "DuckDB-Lance extension for SQL analytics and search over Lance tables.",
+    "reviewed": "2026-07-22"
+  },
+  {
+    "source": "LanceDB hybrid search",
+    "type": "Official documentation",
+    "url": "https://docs.lancedb.com/search/hybrid-search",
+    "verified_contribution": "Combined semantic and full-text retrieval with reranking.",
+    "reviewed": "2026-07-22"
+  },
+  {
+    "source": "FlockMTL",
+    "type": "DuckDB project/library",
+    "url": "https://duckdb.org/library/beyond-quacking-flockmtl/",
+    "verified_contribution": "LLM and RAG functions integrated into SQL; VLDB 2025 project.",
+    "reviewed": "2026-07-22"
+  },
+  {
+    "source": "FlockMTL extension",
+    "type": "DuckDB Community Extension",
+    "url": "https://duckdb.org/community_extensions/extensions/flockmtl",
+    "verified_contribution": "Experimental DuckDB extension for LLM completion, filtering and reranking in SQL.",
+    "reviewed": "2026-07-22"
+  },
+  {
+    "source": "DSPy",
+    "type": "Official documentation",
+    "url": "https://dspy.ai/",
+    "verified_contribution": "Typed LLM programs, tools, evaluation and optimization against explicit metrics.",
+    "reviewed": "2026-07-22"
+  },
+  {
+    "source": "LangGraph",
+    "type": "Official documentation",
+    "url": "https://docs.langchain.com/oss/python/langgraph/overview",
+    "verified_contribution": "Durable, stateful agent workflows with human review and persistence.",
+    "reviewed": "2026-07-22"
+  },
+  {
+    "source": "LangGraph persistence",
+    "type": "Official documentation",
+    "url": "https://docs.langchain.com/oss/python/langgraph/persistence",
+    "verified_contribution": "Checkpointed state for long-running and resumable research/query workflows.",
+    "reviewed": "2026-07-22"
+  },
+  {
+    "source": "Dagster",
+    "type": "Official documentation",
+    "url": "https://docs.dagster.io/",
+    "verified_contribution": "Asset-oriented orchestration with lineage, observability, testing and partitions.",
+    "reviewed": "2026-07-22"
+  },
+  {
+    "source": "SQLGlot",
+    "type": "Official documentation",
+    "url": "https://sqlglot.com/",
+    "verified_contribution": "DuckDB-aware SQL parsing, AST inspection, validation and transformation.",
+    "reviewed": "2026-07-22"
+  },
+  {
+    "source": "DuckPGQ",
+    "type": "DuckDB documentation",
+    "url": "https://duckdb.org/docs/current/guides/sql_features/graph_queries",
+    "verified_contribution": "SQL/PGQ property-graph queries over DuckDB tables; active-development compatibility caveat.",
+    "reviewed": "2026-07-22"
+  }
+]

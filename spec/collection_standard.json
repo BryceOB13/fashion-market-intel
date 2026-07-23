@@ -1,0 +1,128 @@
+[
+  {
+    "step": 1,
+    "control": "Scope gate",
+    "required_procedure": "Before navigation, classify the source URL as official API, authorized export/account, permitted public page, archive, or local data.",
+    "acceptance_evidence": "No browser run begins without an allowed access basis recorded in capture_runs.",
+    "status": "Mandatory"
+  },
+  {
+    "step": 2,
+    "control": "Pinned runtime",
+    "required_procedure": "Pin Playwright package, browser engine, and exact browser build in lockfile/container.",
+    "acceptance_evidence": "Record playwright_version, browser_engine and browser_version on every page-capture run.",
+    "status": "Mandatory"
+  },
+  {
+    "step": 3,
+    "control": "Deterministic context",
+    "required_procedure": "Use fixed locale, timezone, viewport, device scale factor, color scheme and default browser UA for the run.",
+    "acceptance_evidence": "Recommended baseline: Chromium; 1440×1200; deviceScaleFactor 1; en-US; America/New_York; light color scheme. Change only through a versioned profile.",
+    "status": "Mandatory"
+  },
+  {
+    "step": 4,
+    "control": "Identity and session",
+    "required_procedure": "Use a clean anonymous context unless an authorized account is necessary; authorized storage state must be separately managed and never embedded in the workbook.",
+    "acceptance_evidence": "Record profile name and whether authentication was used; do not collect unrelated account data.",
+    "status": "Mandatory"
+  },
+  {
+    "step": 5,
+    "control": "Navigation",
+    "required_procedure": "Navigate only to configured source URLs; save requested URL, final URL, status and canonical link.",
+    "acceptance_evidence": "Record access failures as failed observations and do not misclassify an error or challenge page as content.",
+    "status": "Mandatory"
+  },
+  {
+    "step": 6,
+    "control": "Wait policy",
+    "required_procedure": "Wait for DOMContentLoaded and a source-specific stable content selector; then wait for a short bounded quiet period.",
+    "acceptance_evidence": "Do not rely on networkidle alone because analytics/ads can remain active.",
+    "status": "Mandatory"
+  },
+  {
+    "step": 7,
+    "control": "Lazy content",
+    "required_procedure": "Scroll deterministically in bounded increments to load listing images/details, then return to top before screenshot.",
+    "acceptance_evidence": "Set maximum scroll count/time; log when the page never stabilizes.",
+    "status": "Mandatory"
+  },
+  {
+    "step": 8,
+    "control": "Artifact bundle",
+    "required_procedure": "Save raw HTML, visible text, JSON-LD/structured data, full-page screenshot, response metadata and extracted JSON.",
+    "acceptance_evidence": "Compute SHA-256 for each payload and write atomically before marking the observation successful.",
+    "status": "Mandatory"
+  },
+  {
+    "step": 9,
+    "control": "Extraction",
+    "required_procedure": "Prefer stable labels, semantic roles, JSON-LD and explicit page text; store source-native labels beside normalized fields.",
+    "acceptance_evidence": "Selectors belong in a versioned per-source adapter; missing fields remain null, never guessed.",
+    "status": "Mandatory"
+  },
+  {
+    "step": 10,
+    "control": "Dates",
+    "required_procedure": "Capture raw date/relative-time text and the browser observation time before parsing.",
+    "acceptance_evidence": "Represent uncertainty with precision and interval fields. Exact sold_at requires explicit source support.",
+    "status": "Mandatory"
+  },
+  {
+    "step": 11,
+    "control": "Prices",
+    "required_procedure": "Capture the label, numeric value, currency and context together.",
+    "acceptance_evidence": "Distinguish ask, original/retail, previous, sold, lowest ask and highest bid.",
+    "status": "Mandatory"
+  },
+  {
+    "step": 12,
+    "control": "Rate and concurrency",
+    "required_procedure": "Default to one page at a time per domain with a conservative delay; honor published limits and Retry-After.",
+    "acceptance_evidence": "A 403/challenge is a stop condition for that route, not a signal to rotate identity or evade controls.",
+    "status": "Mandatory"
+  },
+  {
+    "step": 13,
+    "control": "Retries",
+    "required_procedure": "Retry only transient network/5xx failures with a small bounded count and backoff.",
+    "acceptance_evidence": "Do not hammer 429s; defer according to Retry-After. Do not retry challenge pages as if they were content.",
+    "status": "Mandatory"
+  },
+  {
+    "step": 14,
+    "control": "Validation",
+    "required_procedure": "Require source ID, final URL, observation time, status classification and at least one identity field before accepting a row.",
+    "acceptance_evidence": "Run source-specific invariants, enum checks, currency checks and price-label checks.",
+    "status": "Mandatory"
+  },
+  {
+    "step": 15,
+    "control": "Consistency sample",
+    "required_procedure": "Recapture at least 5% of pages in the same pinned profile and compare normalized fields/content hashes.",
+    "acceptance_evidence": "Differences must be explainable by a real page update, localization, or selector drift.",
+    "status": "Mandatory"
+  },
+  {
+    "step": 16,
+    "control": "Human QA",
+    "required_procedure": "Review ambiguous statuses, collection links, brand/designer resolution, non-inventory posts and sold-date uncertainty.",
+    "acceptance_evidence": "Store reviewer, reviewed_at, decision and notes.",
+    "status": "Mandatory for ambiguous records"
+  },
+  {
+    "step": 17,
+    "control": "Change control",
+    "required_procedure": "Any selector, browser profile or normalization change increments adapter_version and triggers fixtures/evals.",
+    "acceptance_evidence": "Keep old raw artifacts so historical rows can be re-derived without re-fetching.",
+    "status": "Mandatory"
+  },
+  {
+    "step": 18,
+    "control": "API/export precedence",
+    "required_procedure": "When an official API or authorized export covers a field, treat it as system of record; Playwright may verify visual presentation but must not override authoritative values silently.",
+    "acceptance_evidence": "Conflicts produce a reconciliation row with both values and provenance.",
+    "status": "Mandatory"
+  }
+]

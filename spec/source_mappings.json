@@ -1,0 +1,911 @@
+[
+  {
+    "source": "Grailed",
+    "canonical_field": "listing_id",
+    "source_field": "Listing ID displayed on page",
+    "availability": "P",
+    "state_grain": "active + sold",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "Keep the visible ID; also retain the incoming URL ID if the page redirects."
+  },
+  {
+    "source": "Grailed",
+    "canonical_field": "canonical_url",
+    "source_field": "Final browser URL / canonical link",
+    "availability": "P",
+    "state_grain": "active + sold",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "Save after redirects; do not derive identity solely from the slug."
+  },
+  {
+    "source": "Grailed",
+    "canonical_field": "brand",
+    "source_field": "Brand chip(s) and breadcrumb",
+    "availability": "P",
+    "state_grain": "active + sold",
+    "duckdb_type": "VARCHAR / LIST",
+    "mapping_notes": "Preserve all displayed brands, then normalize to one primary brand plus aliases."
+  },
+  {
+    "source": "Grailed",
+    "canonical_field": "item_name",
+    "source_field": "Listing title",
+    "availability": "P",
+    "state_grain": "active + sold",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "Seller-authored; keep verbatim and normalized forms."
+  },
+  {
+    "source": "Grailed",
+    "canonical_field": "category/subcategory",
+    "source_field": "Breadcrumb path",
+    "availability": "P",
+    "state_grain": "active + sold",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "Keep source path and normalized taxonomy separately."
+  },
+  {
+    "source": "Grailed",
+    "canonical_field": "size_label",
+    "source_field": "Department/size line",
+    "availability": "P",
+    "state_grain": "active + sold",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "Capture equivalents exactly as displayed."
+  },
+  {
+    "source": "Grailed",
+    "canonical_field": "condition",
+    "source_field": "Condition label",
+    "availability": "P",
+    "state_grain": "active + sold",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "Map to canonical condition without discarding source value."
+  },
+  {
+    "source": "Grailed",
+    "canonical_field": "asking_price",
+    "source_field": "Price block",
+    "availability": "P",
+    "state_grain": "active",
+    "duckdb_type": "DECIMAL",
+    "mapping_notes": "Do not populate on sold-only observations unless the page labels it as an ask."
+  },
+  {
+    "source": "Grailed",
+    "canonical_field": "original_price",
+    "source_field": "Struck-through/original price",
+    "availability": "P",
+    "state_grain": "active + sold",
+    "duckdb_type": "DECIMAL",
+    "mapping_notes": "Nullable."
+  },
+  {
+    "source": "Grailed",
+    "canonical_field": "sold_price",
+    "source_field": "Sold Price block",
+    "availability": "P",
+    "state_grain": "sold",
+    "duckdb_type": "DECIMAL",
+    "mapping_notes": "Observed on sold pages."
+  },
+  {
+    "source": "Grailed",
+    "canonical_field": "listed_at",
+    "source_field": "Posted relative text",
+    "availability": "T",
+    "state_grain": "active + sold",
+    "duckdb_type": "TIMESTAMP + precision",
+    "mapping_notes": "Convert only to an interval when the absolute date is not exposed."
+  },
+  {
+    "source": "Grailed",
+    "canonical_field": "updated_at",
+    "source_field": "Bumped relative text",
+    "availability": "P/T",
+    "state_grain": "active + sold",
+    "duckdb_type": "TIMESTAMP + precision",
+    "mapping_notes": "Store raw text and inferred interval bounds."
+  },
+  {
+    "source": "Grailed",
+    "canonical_field": "sold_at",
+    "source_field": "Not observed publicly",
+    "availability": "—",
+    "state_grain": "sold",
+    "duckdb_type": "TIMESTAMP",
+    "mapping_notes": "Use authorized source or first-sold/last-active interval; never invent an exact timestamp."
+  },
+  {
+    "source": "Grailed",
+    "canonical_field": "seller/location",
+    "source_field": "Seller panel + item location",
+    "availability": "P",
+    "state_grain": "active + sold",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "Treat seller handle as platform pseudonym; location may be coarse."
+  },
+  {
+    "source": "Vestiaire",
+    "canonical_field": "listing_id",
+    "source_field": "Reference number",
+    "availability": "P",
+    "state_grain": "active + sold",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "Stable platform reference."
+  },
+  {
+    "source": "Vestiaire",
+    "canonical_field": "brand",
+    "source_field": "Designer heading",
+    "availability": "P",
+    "state_grain": "active + sold",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "Normalize accents/casing while retaining display value."
+  },
+  {
+    "source": "Vestiaire",
+    "canonical_field": "category/subcategory",
+    "source_field": "Breadcrumb and classification",
+    "availability": "P",
+    "state_grain": "active + sold",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "Often includes department, category and item type."
+  },
+  {
+    "source": "Vestiaire",
+    "canonical_field": "listed_at",
+    "source_field": "Online since",
+    "availability": "P",
+    "state_grain": "active + sold",
+    "duckdb_type": "DATE",
+    "mapping_notes": "Exact date observed on representative pages."
+  },
+  {
+    "source": "Vestiaire",
+    "canonical_field": "asking_price",
+    "source_field": "Current price",
+    "availability": "P",
+    "state_grain": "active",
+    "duckdb_type": "DECIMAL",
+    "mapping_notes": "Capture locale/currency."
+  },
+  {
+    "source": "Vestiaire",
+    "canonical_field": "original_price",
+    "source_field": "Original/previous price",
+    "availability": "P",
+    "state_grain": "active + sold",
+    "duckdb_type": "DECIMAL",
+    "mapping_notes": "Nullable; label semantics must be retained."
+  },
+  {
+    "source": "Vestiaire",
+    "canonical_field": "sold_price",
+    "source_field": "Sold at price",
+    "availability": "P",
+    "state_grain": "sold",
+    "duckdb_type": "DECIMAL",
+    "mapping_notes": "Sold state shown; exact sold date not observed."
+  },
+  {
+    "source": "Vestiaire",
+    "canonical_field": "size_label",
+    "source_field": "Size block",
+    "availability": "P",
+    "state_grain": "active + sold",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "Capture source and normalized size system."
+  },
+  {
+    "source": "Vestiaire",
+    "canonical_field": "condition",
+    "source_field": "Condition block",
+    "availability": "P",
+    "state_grain": "active + sold",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "Also capture free-text condition details."
+  },
+  {
+    "source": "Vestiaire",
+    "canonical_field": "color/material",
+    "source_field": "Structured attributes",
+    "availability": "P",
+    "state_grain": "active + sold",
+    "duckdb_type": "VARCHAR / LIST",
+    "mapping_notes": "Good source for normalized attributes."
+  },
+  {
+    "source": "Vestiaire",
+    "canonical_field": "seller_type",
+    "source_field": "Professional or individual seller text",
+    "availability": "P",
+    "state_grain": "active + sold",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "Normalize to controlled seller_type."
+  },
+  {
+    "source": "Vestiaire",
+    "canonical_field": "seller_location/region",
+    "source_field": "Seller location",
+    "availability": "P",
+    "state_grain": "active + sold",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "Geocode only to permitted coarse region."
+  },
+  {
+    "source": "Poshmark",
+    "canonical_field": "listing_id",
+    "source_field": "ID embedded in canonical URL",
+    "availability": "P",
+    "state_grain": "active + sold",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "Retain full canonical URL."
+  },
+  {
+    "source": "Poshmark",
+    "canonical_field": "item_name",
+    "source_field": "Listing heading",
+    "availability": "P",
+    "state_grain": "active + sold",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "Detect ISO/trade/non-inventory posts during QA."
+  },
+  {
+    "source": "Poshmark",
+    "canonical_field": "brand",
+    "source_field": "Brand label",
+    "availability": "P",
+    "state_grain": "active + sold",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "Seller-selected; preserve raw label."
+  },
+  {
+    "source": "Poshmark",
+    "canonical_field": "asking_or_sold_price",
+    "source_field": "Displayed price",
+    "availability": "P",
+    "state_grain": "active + sold",
+    "duckdb_type": "DECIMAL",
+    "mapping_notes": "Interpret using explicit sold status at the same observation."
+  },
+  {
+    "source": "Poshmark",
+    "canonical_field": "original_price",
+    "source_field": "Second displayed price",
+    "availability": "P",
+    "state_grain": "active + sold",
+    "duckdb_type": "DECIMAL",
+    "mapping_notes": "Usually original/retail; keep label context."
+  },
+  {
+    "source": "Poshmark",
+    "canonical_field": "status",
+    "source_field": "“This item is sold” / action state",
+    "availability": "P",
+    "state_grain": "active + sold",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "Capture explicit status, not title decorations alone."
+  },
+  {
+    "source": "Poshmark",
+    "canonical_field": "category/subcategory",
+    "source_field": "Category path",
+    "availability": "P",
+    "state_grain": "active + sold",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "Multiple hierarchy levels may be visible."
+  },
+  {
+    "source": "Poshmark",
+    "canonical_field": "style_tags",
+    "source_field": "Style Tags and hashtags in body",
+    "availability": "P/T",
+    "state_grain": "active + sold",
+    "duckdb_type": "LIST<VARCHAR>",
+    "mapping_notes": "Keep platform tags separate from NLP-extracted terms."
+  },
+  {
+    "source": "Poshmark",
+    "canonical_field": "engagement",
+    "source_field": "Likes and comments",
+    "availability": "P",
+    "state_grain": "active + sold",
+    "duckdb_type": "INTEGER",
+    "mapping_notes": "Capture at observation time; values are snapshot measures."
+  },
+  {
+    "source": "Poshmark",
+    "canonical_field": "updated_at",
+    "source_field": "Updated text",
+    "availability": "P/T",
+    "state_grain": "active + sold",
+    "duckdb_type": "TIMESTAMP + precision",
+    "mapping_notes": "May be partial/relative; retain raw text."
+  },
+  {
+    "source": "Poshmark",
+    "canonical_field": "seller_metrics",
+    "source_field": "Listings, sold listings, ship time, love notes",
+    "availability": "P",
+    "state_grain": "active + sold",
+    "duckdb_type": "STRUCT",
+    "mapping_notes": "Snapshot metrics; not listing-level transactions."
+  },
+  {
+    "source": "Depop",
+    "canonical_field": "listing_id",
+    "source_field": "Canonical product URL/id",
+    "availability": "P",
+    "state_grain": "active + sold",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "Store canonical URL and extracted ID where available."
+  },
+  {
+    "source": "Depop",
+    "canonical_field": "description/tags",
+    "source_field": "Product description",
+    "availability": "P",
+    "state_grain": "active + sold",
+    "duckdb_type": "VARCHAR / LIST",
+    "mapping_notes": "Seller-authored; extract marketing terms with evidence spans."
+  },
+  {
+    "source": "Depop",
+    "canonical_field": "seller",
+    "source_field": "Shop username and profile panel",
+    "availability": "P",
+    "state_grain": "active + sold",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "Do not ingest buyer identity from sales exports unless needed and justified."
+  },
+  {
+    "source": "Depop",
+    "canonical_field": "seller_metrics",
+    "source_field": "Reviews, sold count, shipping speed",
+    "availability": "P",
+    "state_grain": "active + sold",
+    "duckdb_type": "STRUCT",
+    "mapping_notes": "Snapshot values."
+  },
+  {
+    "source": "Depop",
+    "canonical_field": "price/currency",
+    "source_field": "Product price",
+    "availability": "P",
+    "state_grain": "active",
+    "duckdb_type": "DECIMAL / VARCHAR",
+    "mapping_notes": "Use locale-aware parsing."
+  },
+  {
+    "source": "Depop",
+    "canonical_field": "size/condition/color/category",
+    "source_field": "Listing detail block",
+    "availability": "P",
+    "state_grain": "active + sold",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "Preserve source-native values."
+  },
+  {
+    "source": "Depop",
+    "canonical_field": "sold_at/sold_price",
+    "source_field": "Sales download CSV",
+    "availability": "E",
+    "state_grain": "owned sold",
+    "duckdb_type": "TIMESTAMP / DECIMAL",
+    "mapping_notes": "Authorized seller export; map the export’s date and pricing columns."
+  },
+  {
+    "source": "Depop",
+    "canonical_field": "buyer_username",
+    "source_field": "Sales download CSV",
+    "availability": "E",
+    "state_grain": "owned sold",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "Exclude by default or irreversibly hash if a legitimate join requires it."
+  },
+  {
+    "source": "eBay",
+    "canonical_field": "listing_id",
+    "source_field": "itemId",
+    "availability": "O",
+    "state_grain": "active",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "Official Browse API identifier."
+  },
+  {
+    "source": "eBay",
+    "canonical_field": "item_name",
+    "source_field": "title",
+    "availability": "O",
+    "state_grain": "active",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "Official field."
+  },
+  {
+    "source": "eBay",
+    "canonical_field": "price",
+    "source_field": "price.value + price.currency",
+    "availability": "O",
+    "state_grain": "active",
+    "duckdb_type": "DECIMAL / VARCHAR",
+    "mapping_notes": "Retain value and ISO currency."
+  },
+  {
+    "source": "eBay",
+    "canonical_field": "category",
+    "source_field": "categoryId + categoryPath",
+    "availability": "O",
+    "state_grain": "active",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "Keep both ID and label path."
+  },
+  {
+    "source": "eBay",
+    "canonical_field": "condition",
+    "source_field": "condition + conditionId",
+    "availability": "O",
+    "state_grain": "active",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "Preserve both text and ID."
+  },
+  {
+    "source": "eBay",
+    "canonical_field": "seller",
+    "source_field": "seller",
+    "availability": "O",
+    "state_grain": "active",
+    "duckdb_type": "STRUCT",
+    "mapping_notes": "Use only the fields returned by the authorized API."
+  },
+  {
+    "source": "eBay",
+    "canonical_field": "location/region",
+    "source_field": "itemLocation",
+    "availability": "O",
+    "state_grain": "active",
+    "duckdb_type": "STRUCT",
+    "mapping_notes": "Normalize country/region; minimize exact location."
+  },
+  {
+    "source": "eBay",
+    "canonical_field": "lifecycle",
+    "source_field": "itemEndDate and availability fields",
+    "availability": "O",
+    "state_grain": "active",
+    "duckdb_type": "TIMESTAMP / VARCHAR",
+    "mapping_notes": "End date is not automatically a completed sale."
+  },
+  {
+    "source": "eBay",
+    "canonical_field": "sold_event",
+    "source_field": "Restricted Marketplace Insights or seller-owned data",
+    "availability": "E",
+    "state_grain": "sold",
+    "duckdb_type": "STRUCT",
+    "mapping_notes": "Do not infer platform-wide sold events from active Browse responses."
+  },
+  {
+    "source": "StockX",
+    "canonical_field": "product_id",
+    "source_field": "productId",
+    "availability": "O",
+    "state_grain": "catalog + market",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "Catalog-level identifier."
+  },
+  {
+    "source": "StockX",
+    "canonical_field": "variant_id",
+    "source_field": "variantId",
+    "availability": "O",
+    "state_grain": "catalog + market",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "Size/color variant key."
+  },
+  {
+    "source": "StockX",
+    "canonical_field": "variant_name/value",
+    "source_field": "variantName + variantValue",
+    "availability": "O",
+    "state_grain": "catalog + market",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "Map to canonical size/variant dimensions."
+  },
+  {
+    "source": "StockX",
+    "canonical_field": "lowest_ask",
+    "source_field": "lowestAskAmount",
+    "availability": "O",
+    "state_grain": "market snapshot",
+    "duckdb_type": "DECIMAL",
+    "mapping_notes": "Aggregate variant-level market quote."
+  },
+  {
+    "source": "StockX",
+    "canonical_field": "highest_bid",
+    "source_field": "highestBidAmount",
+    "availability": "O",
+    "state_grain": "market snapshot",
+    "duckdb_type": "DECIMAL",
+    "mapping_notes": "Aggregate variant-level market quote."
+  },
+  {
+    "source": "StockX",
+    "canonical_field": "currency",
+    "source_field": "currency",
+    "availability": "O",
+    "state_grain": "market snapshot",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "ISO currency."
+  },
+  {
+    "source": "StockX",
+    "canonical_field": "asking_price",
+    "source_field": "Owned listing amount",
+    "availability": "E",
+    "state_grain": "seller-owned active",
+    "duckdb_type": "DECIMAL",
+    "mapping_notes": "Only seller-authorized listings."
+  },
+  {
+    "source": "StockX",
+    "canonical_field": "sale/order",
+    "source_field": "Owned order history",
+    "availability": "E",
+    "state_grain": "seller-owned sold",
+    "duckdb_type": "STRUCT",
+    "mapping_notes": "Not platform-wide sale history."
+  },
+  {
+    "source": "GOAT",
+    "canonical_field": "product_id",
+    "source_field": "Product slug / canonical URL",
+    "availability": "P",
+    "state_grain": "product",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "Product page is the public grain."
+  },
+  {
+    "source": "GOAT",
+    "canonical_field": "brand/item_name",
+    "source_field": "Brand + model/title",
+    "availability": "P",
+    "state_grain": "product",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "Normalize brand and model separately."
+  },
+  {
+    "source": "GOAT",
+    "canonical_field": "sku_style_code",
+    "source_field": "SKU",
+    "availability": "P",
+    "state_grain": "product",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "Strong cross-market matching key."
+  },
+  {
+    "source": "GOAT",
+    "canonical_field": "colorway/color",
+    "source_field": "Colorway + main color",
+    "availability": "P",
+    "state_grain": "product",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "Preserve both."
+  },
+  {
+    "source": "GOAT",
+    "canonical_field": "category/designer",
+    "source_field": "Structured detail labels",
+    "availability": "P",
+    "state_grain": "product",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "Designer may mean product designer rather than brand."
+  },
+  {
+    "source": "GOAT",
+    "canonical_field": "material/technology",
+    "source_field": "Upper material + technology",
+    "availability": "P",
+    "state_grain": "product",
+    "duckdb_type": "VARCHAR / LIST",
+    "mapping_notes": "Nullable by product."
+  },
+  {
+    "source": "GOAT",
+    "canonical_field": "lowest_ask",
+    "source_field": "/web-api/v1/product_variants/buy_bar_data variant lowestPriceCents.amount",
+    "availability": "P/A",
+    "state_grain": "active variant/size/condition/box condition",
+    "duckdb_type": "DECIMAL",
+    "mapping_notes": "Live ask surface. Preserve productTemplateId, variant identity, sizeOption.value, shoeCondition, boxCondition, stockStatus, source currency, instantShipLowestPriceCents.amount and observed_at. Do not derive this from productTemplate summary fields."
+  },
+  {
+    "source": "GOAT",
+    "canonical_field": "reference_price_metadata",
+    "source_field": "productTemplate.specialDisplayPriceCents + localizedSpecialDisplayPriceCents",
+    "availability": "P",
+    "state_grain": "product reference metadata",
+    "duckdb_type": "JSON",
+    "mapping_notes": "Retail/reference comparison benchmark used by GOAT's underRetail logic; never map to lowest_ask. productTemplate lowestPriceCents/newLowestPriceCents/usedLowestPriceCents are legacy unverified summaries."
+  },
+  {
+    "source": "GOAT",
+    "canonical_field": "sale_event",
+    "source_field": "Not observed publicly",
+    "availability": "—",
+    "state_grain": "sold",
+    "duckdb_type": "STRUCT",
+    "mapping_notes": "Do not create transaction rows from an activity label without verified price/time semantics."
+  },
+  {
+    "source": "The RealReal",
+    "canonical_field": "listing_id",
+    "source_field": "Item #",
+    "availability": "P",
+    "state_grain": "active + sold",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "Stable inventory item number."
+  },
+  {
+    "source": "The RealReal",
+    "canonical_field": "brand/item_name",
+    "source_field": "Designer + product heading",
+    "availability": "P",
+    "state_grain": "active + sold",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "Separate house from item title."
+  },
+  {
+    "source": "The RealReal",
+    "canonical_field": "status",
+    "source_field": "Add to Bag / SOLD / Add to Waitlist state",
+    "availability": "P",
+    "state_grain": "active + sold",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "Capture explicit status and observation time."
+  },
+  {
+    "source": "The RealReal",
+    "canonical_field": "price",
+    "source_field": "Current / Was / Est. Retail",
+    "availability": "P",
+    "state_grain": "active + sold",
+    "duckdb_type": "STRUCT",
+    "mapping_notes": "Map each labeled amount to the corresponding canonical price field."
+  },
+  {
+    "source": "The RealReal",
+    "canonical_field": "condition",
+    "source_field": "Condition grade + details",
+    "availability": "P",
+    "state_grain": "active + sold",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "Preserve both controlled grade and free text."
+  },
+  {
+    "source": "The RealReal",
+    "canonical_field": "collection",
+    "source_field": "Collection attribution and designer",
+    "availability": "P",
+    "state_grain": "active + sold",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "High-value cross-check for collection-year mapping."
+  },
+  {
+    "source": "The RealReal",
+    "canonical_field": "attributes",
+    "source_field": "Color, fabric, size, features",
+    "availability": "P",
+    "state_grain": "active + sold",
+    "duckdb_type": "STRUCT",
+    "mapping_notes": "Also retain narrative description."
+  },
+  {
+    "source": "The RealReal",
+    "canonical_field": "measurements",
+    "source_field": "Estimated item measurements",
+    "availability": "P",
+    "state_grain": "active + sold",
+    "duckdb_type": "MAP<VARCHAR,VARCHAR>",
+    "mapping_notes": "Store source units and normalized numeric measures."
+  },
+  {
+    "source": "Vogue Runway",
+    "canonical_field": "collection_id",
+    "source_field": "Canonical collection URL",
+    "availability": "P",
+    "state_grain": "collection",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "Stable URL-derived identifier."
+  },
+  {
+    "source": "Vogue Runway",
+    "canonical_field": "brand/designer",
+    "source_field": "House heading + byline designer credit",
+    "availability": "P",
+    "state_grain": "collection",
+    "duckdb_type": "VARCHAR / LIST",
+    "mapping_notes": "Separate fashion house from credited designers."
+  },
+  {
+    "source": "Vogue Runway",
+    "canonical_field": "season/year",
+    "source_field": "Page subtitle",
+    "availability": "P",
+    "state_grain": "collection",
+    "duckdb_type": "VARCHAR / INTEGER",
+    "mapping_notes": "Normalize but retain the exact label."
+  },
+  {
+    "source": "Vogue Runway",
+    "canonical_field": "published_at",
+    "source_field": "Review date",
+    "availability": "P",
+    "state_grain": "collection",
+    "duckdb_type": "DATE",
+    "mapping_notes": "Use as contemporaneous evidence time."
+  },
+  {
+    "source": "Vogue Runway",
+    "canonical_field": "author",
+    "source_field": "Reviewer byline",
+    "availability": "P",
+    "state_grain": "collection",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "Source author."
+  },
+  {
+    "source": "Vogue Runway",
+    "canonical_field": "evidence_text",
+    "source_field": "Review body",
+    "availability": "P",
+    "state_grain": "collection",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "Store a licensed/local evidence copy; surface only short snippets where appropriate."
+  },
+  {
+    "source": "Vogue Runway",
+    "canonical_field": "looks",
+    "source_field": "Numbered look/detail entries",
+    "availability": "P",
+    "state_grain": "collection",
+    "duckdb_type": "LIST<STRUCT>",
+    "mapping_notes": "Look images require separate rights/usage review."
+  },
+  {
+    "source": "Vogue Runway",
+    "canonical_field": "terms/relationships",
+    "source_field": "NLP/LLM extraction from review",
+    "availability": "T",
+    "state_grain": "collection",
+    "duckdb_type": "STRUCT",
+    "mapping_notes": "Extract inspiration, era, silhouette, material, technique, reception and comparisons with evidence spans."
+  },
+  {
+    "source": "Exa",
+    "canonical_field": "query_id",
+    "source_field": "requestId + internal query manifest ID",
+    "availability": "O",
+    "state_grain": "discovery",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "Persist query, filters, model/search type and cost."
+  },
+  {
+    "source": "Exa",
+    "canonical_field": "source_url",
+    "source_field": "result.url / result.id",
+    "availability": "O",
+    "state_grain": "discovery",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "Canonicalize and dedupe before fetching."
+  },
+  {
+    "source": "Exa",
+    "canonical_field": "published_at",
+    "source_field": "publishedDate",
+    "availability": "O",
+    "state_grain": "discovery",
+    "duckdb_type": "TIMESTAMP",
+    "mapping_notes": "Treat as source metadata and verify on high-impact documents."
+  },
+  {
+    "source": "Exa",
+    "canonical_field": "author/title",
+    "source_field": "author + title",
+    "availability": "O",
+    "state_grain": "discovery",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "Retain original metadata."
+  },
+  {
+    "source": "Exa",
+    "canonical_field": "evidence_text",
+    "source_field": "text / highlights / summary",
+    "availability": "O",
+    "state_grain": "discovery",
+    "duckdb_type": "VARCHAR / LIST",
+    "mapping_notes": "Prefer evidence spans tied to original URL; do not treat a generated summary as the primary source."
+  },
+  {
+    "source": "Exa",
+    "canonical_field": "date_filters",
+    "source_field": "startPublishedDate/endPublishedDate",
+    "availability": "O",
+    "state_grain": "discovery",
+    "duckdb_type": "TIMESTAMP",
+    "mapping_notes": "Use contemporaneous windows to prevent retrospective leakage."
+  },
+  {
+    "source": "Exa",
+    "canonical_field": "domain_filters",
+    "source_field": "includeDomains/excludeDomains",
+    "availability": "O",
+    "state_grain": "discovery",
+    "duckdb_type": "LIST<VARCHAR>",
+    "mapping_notes": "Persist allowlist and exclusion set for reproducibility."
+  },
+  {
+    "source": "Wayback",
+    "canonical_field": "capture_time",
+    "source_field": "Snapshot timestamp",
+    "availability": "P",
+    "state_grain": "archive",
+    "duckdb_type": "TIMESTAMP",
+    "mapping_notes": "This is archive time, not necessarily publication or transaction time."
+  },
+  {
+    "source": "Wayback",
+    "canonical_field": "original_url",
+    "source_field": "Original URL",
+    "availability": "P",
+    "state_grain": "archive",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "Join to canonical source URL."
+  },
+  {
+    "source": "Wayback",
+    "canonical_field": "archived_url",
+    "source_field": "Replay URL",
+    "availability": "P",
+    "state_grain": "archive",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "Retain with capture status."
+  },
+  {
+    "source": "Reddit",
+    "canonical_field": "event_id",
+    "source_field": "post/comment ID",
+    "availability": "Local",
+    "state_grain": "social",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "Existing archive key."
+  },
+  {
+    "source": "Reddit",
+    "canonical_field": "created_at",
+    "source_field": "Post/comment timestamp",
+    "availability": "Local",
+    "state_grain": "social",
+    "duckdb_type": "TIMESTAMP",
+    "mapping_notes": "Event time for no-lookahead joins."
+  },
+  {
+    "source": "Reddit",
+    "canonical_field": "text",
+    "source_field": "Title/body/comment",
+    "availability": "Local",
+    "state_grain": "social",
+    "duckdb_type": "VARCHAR",
+    "mapping_notes": "Extract terms/entities with evidence spans."
+  },
+  {
+    "source": "Reddit",
+    "canonical_field": "engagement",
+    "source_field": "Score/comment count",
+    "availability": "Local",
+    "state_grain": "social",
+    "duckdb_type": "STRUCT",
+    "mapping_notes": "Use event-time snapshots where the archive supports them."
+  }
+]

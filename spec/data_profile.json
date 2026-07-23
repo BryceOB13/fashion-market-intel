@@ -1,0 +1,146 @@
+[
+  {
+    "dataset": "dim_entity",
+    "grain": "One canonical real-world concept",
+    "primary_key": "entity_id",
+    "core_fields": "type, canonical_name, aliases, valid_from, valid_to",
+    "analytical_role": "Brand, designer, collection, garment, silhouette, material, technique, treatment, era, subculture, reference, controversy",
+    "why_it_exists": "Conformed identity across all channels."
+  },
+  {
+    "dataset": "dim_collection",
+    "grain": "One collection or commercial drop",
+    "primary_key": "collection_id",
+    "core_fields": "brand_id, designer_ids, raw label, normalized year/line, show/release time, location",
+    "analytical_role": "Collection is a hub for terms, items, reviews and market observations.",
+    "why_it_exists": "Supports archive-to-current comparisons without making season the endpoint."
+  },
+  {
+    "dataset": "dim_item",
+    "grain": "One normalized item/model/garment concept",
+    "primary_key": "item_id",
+    "core_fields": "brand, model/style code, garment class, silhouette, materials, treatments",
+    "analytical_role": "Separates a product identity from an individual listing.",
+    "why_it_exists": "Enables comparable sale and ask cohorts."
+  },
+  {
+    "dataset": "dim_term",
+    "grain": "One observed phrase or normalized concept",
+    "primary_key": "term_id",
+    "core_fields": "raw phrase, normalized form, term type, aliases",
+    "analytical_role": "Marketing, inspiration, era, silhouette, material, technique, treatment, reception, controversy, adoption, resurgence, reference",
+    "why_it_exists": "Language can be queried as data while retaining exact source wording."
+  },
+  {
+    "dataset": "dim_region",
+    "grain": "One analysis geography",
+    "primary_key": "region_id",
+    "core_fields": "country, market region, city where supported, currency zone",
+    "analytical_role": "Coarse enough for privacy and stable cross-source comparison.",
+    "why_it_exists": "Normalizes platform location labels."
+  },
+  {
+    "dataset": "fact_listing_snapshot",
+    "grain": "One listing observed at one time",
+    "primary_key": "source + listing_id + observed_at",
+    "core_fields": "status, ask, original price, shipping, condition, region, engagement, inventory age",
+    "analytical_role": "Supply and seller interest signal.",
+    "why_it_exists": "Append-only event-time history."
+  },
+  {
+    "dataset": "fact_sale",
+    "grain": "One explicit transaction",
+    "primary_key": "sale_event_id",
+    "core_fields": "listing/product/variant, sold_at + precision, sold_price, currency, quantity",
+    "analytical_role": "Demand and realized-price signal.",
+    "why_it_exists": "Never generated from an ask alone."
+  },
+  {
+    "dataset": "fact_market_quote",
+    "grain": "One product/variant quote at one time",
+    "primary_key": "source + product_id + variant_id + observed_at",
+    "core_fields": "lowest ask, highest bid, size/condition context",
+    "analytical_role": "Market pressure when individual listings or sales are not exposed.",
+    "why_it_exists": "Kept separate from transactions."
+  },
+  {
+    "dataset": "fact_document_mention",
+    "grain": "One evidence-backed term/entity mention",
+    "primary_key": "document_id + evidence_id",
+    "core_fields": "published_at, temporal role, source type, stance, term/entity/collection links",
+    "analytical_role": "Marketing, criticism, inspiration, comparison and retrospective evidence.",
+    "why_it_exists": "Contemporaneous and retrospective evidence remain separate."
+  },
+  {
+    "dataset": "fact_social_mention",
+    "grain": "One post/comment mention",
+    "primary_key": "event_id + evidence_id",
+    "core_fields": "created_at, community, engagement, stance, term/entity links",
+    "analytical_role": "Community reception and adoption signal.",
+    "why_it_exists": "Queries the existing local archive in event time."
+  },
+  {
+    "dataset": "fact_relationship",
+    "grain": "One subject–predicate–object claim",
+    "primary_key": "relationship_id",
+    "core_fields": "subject, predicate, object, valid time, evidence, confidence",
+    "analytical_role": "Influence, reference, comparison, design attribution, praise, criticism and resurgence.",
+    "why_it_exists": "Every edge requires provenance."
+  },
+  {
+    "dataset": "fact_embedding",
+    "grain": "One embedding for one object/version",
+    "primary_key": "object_type + object_id + model_version",
+    "core_fields": "text/image vector, source hash, model, generated_at",
+    "analytical_role": "Semantic and visual similarity across listings, looks and documents.",
+    "why_it_exists": "Stored in LanceDB; IDs join back to DuckDB."
+  },
+  {
+    "dataset": "fact_signal_daily",
+    "grain": "One feature vector at an as-of date",
+    "primary_key": "entity_id + region_id + signal_date",
+    "core_fields": "price, volume, supply, sell-through, spread, volatility, term and chatter features",
+    "analytical_role": "Point-in-time feature store for indices and models.",
+    "why_it_exists": "Only observations available by signal_date are included."
+  },
+  {
+    "dataset": "fact_evaluation",
+    "grain": "One labeled prediction/result",
+    "primary_key": "eval_id",
+    "core_fields": "task, input version, expected, predicted, metric, model/prompt version, cost, latency",
+    "analytical_role": "Quality control for extraction, linking, SQL generation, retrieval and answers.",
+    "why_it_exists": "Required before changing production prompts/models."
+  },
+  {
+    "dataset": "bridge_listing_collection",
+    "grain": "One candidate listing-to-collection link",
+    "primary_key": "source + listing_id + collection_id",
+    "core_fields": "method, confidence, evidence, valid time",
+    "analytical_role": "Maps resale items to archive/current collections.",
+    "why_it_exists": "Supports multiple candidates until reviewed."
+  },
+  {
+    "dataset": "bridge_term_entity",
+    "grain": "One term-to-entity association",
+    "primary_key": "term_id + entity_id + evidence_id",
+    "core_fields": "relationship type, channel, time, confidence",
+    "analytical_role": "Connects exact language to real-world concepts.",
+    "why_it_exists": "Preserves source-specific meaning."
+  },
+  {
+    "dataset": "mart_collection_daily",
+    "grain": "One collection/region/day analytical row",
+    "primary_key": "collection_id + region_id + date",
+    "core_fields": "market, language, reception, network and resurgence features",
+    "analytical_role": "Primary collection trend surface.",
+    "why_it_exists": "Derived in DuckDB from point-in-time facts."
+  },
+  {
+    "dataset": "mart_cross_channel_lag",
+    "grain": "One signal-pair/horizon evaluation",
+    "primary_key": "entity_id + signal_a + signal_b + as_of_date",
+    "core_fields": "lag, correlation, effect size, sample count, confidence interval",
+    "analytical_role": "Tests whether social/editorial/listing movement precedes sales or prices.",
+    "why_it_exists": "Rolling or expanding windows only."
+  }
+]

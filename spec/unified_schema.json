@@ -1,0 +1,1793 @@
+[
+  {
+    "table": "capture_runs",
+    "field": "capture_id",
+    "duckdb_type": "UUID",
+    "required": "yes",
+    "applies_to": "all",
+    "definition": "Unique run identifier for API, export, manual or Playwright capture.",
+    "derivation_rule": "Generated before capture; every row points to one run."
+  },
+  {
+    "table": "capture_runs",
+    "field": "source",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "all",
+    "definition": "Canonical service name.",
+    "derivation_rule": "Controlled value; never infer from URL alone."
+  },
+  {
+    "table": "capture_runs",
+    "field": "capture_method",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "all",
+    "definition": "official_api, algolia_direct, authorized_export, playwright_page, manual_entry, local_archive.",
+    "derivation_rule": "Controlled value."
+  },
+  {
+    "table": "capture_runs",
+    "field": "started_at",
+    "duckdb_type": "TIMESTAMPTZ",
+    "required": "yes",
+    "applies_to": "all",
+    "definition": "Run start in UTC.",
+    "derivation_rule": "System clock."
+  },
+  {
+    "table": "capture_runs",
+    "field": "completed_at",
+    "duckdb_type": "TIMESTAMPTZ",
+    "required": "no",
+    "applies_to": "all",
+    "definition": "Run completion in UTC.",
+    "derivation_rule": "Null while incomplete."
+  },
+  {
+    "table": "capture_runs",
+    "field": "playwright_version",
+    "duckdb_type": "VARCHAR",
+    "required": "conditional",
+    "applies_to": "page capture",
+    "definition": "Pinned Playwright package version.",
+    "derivation_rule": "Mandatory for playwright_page."
+  },
+  {
+    "table": "capture_runs",
+    "field": "browser_engine",
+    "duckdb_type": "VARCHAR",
+    "required": "conditional",
+    "applies_to": "page capture",
+    "definition": "chromium, firefox or webkit; pin one per capture policy.",
+    "derivation_rule": "Mandatory for playwright_page."
+  },
+  {
+    "table": "capture_runs",
+    "field": "browser_version",
+    "duckdb_type": "VARCHAR",
+    "required": "conditional",
+    "applies_to": "page capture",
+    "definition": "Exact installed browser build.",
+    "derivation_rule": "Mandatory for playwright_page."
+  },
+  {
+    "table": "capture_runs",
+    "field": "locale",
+    "duckdb_type": "VARCHAR",
+    "required": "conditional",
+    "applies_to": "page capture",
+    "definition": "Browser locale used for rendering.",
+    "derivation_rule": "Mandatory for playwright_page."
+  },
+  {
+    "table": "capture_runs",
+    "field": "timezone_id",
+    "duckdb_type": "VARCHAR",
+    "required": "conditional",
+    "applies_to": "page capture",
+    "definition": "IANA timezone used for rendering.",
+    "derivation_rule": "Mandatory for playwright_page."
+  },
+  {
+    "table": "capture_runs",
+    "field": "viewport_width",
+    "duckdb_type": "INTEGER",
+    "required": "conditional",
+    "applies_to": "page capture",
+    "definition": "Viewport width in CSS pixels.",
+    "derivation_rule": "Mandatory for playwright_page."
+  },
+  {
+    "table": "capture_runs",
+    "field": "viewport_height",
+    "duckdb_type": "INTEGER",
+    "required": "conditional",
+    "applies_to": "page capture",
+    "definition": "Viewport height in CSS pixels.",
+    "derivation_rule": "Mandatory for playwright_page."
+  },
+  {
+    "table": "capture_runs",
+    "field": "query_manifest_json",
+    "duckdb_type": "JSON",
+    "required": "no",
+    "applies_to": "API/search",
+    "definition": "Queries, filters, date windows and domains used.",
+    "derivation_rule": "Persist exactly for reproducibility."
+  },
+  {
+    "table": "capture_runs",
+    "field": "access_basis",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "all",
+    "definition": "official_api, account_export, public_page_permitted, archive, local_owned.",
+    "derivation_rule": "Human-reviewed policy field."
+  },
+  {
+    "table": "capture_runs",
+    "field": "result_status",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "all",
+    "definition": "success, partial, blocked, validation_failed, skipped.",
+    "derivation_rule": "Controlled value."
+  },
+  {
+    "table": "raw_observations",
+    "field": "observation_id",
+    "duckdb_type": "UUID",
+    "required": "yes",
+    "applies_to": "all",
+    "definition": "One immutable observation of a source record at a time.",
+    "derivation_rule": "Generated; dedupe with source/source_record_id/observed_at/hash."
+  },
+  {
+    "table": "raw_observations",
+    "field": "capture_id",
+    "duckdb_type": "UUID",
+    "required": "yes",
+    "applies_to": "all",
+    "definition": "Foreign key to capture_runs.",
+    "derivation_rule": "Exact run."
+  },
+  {
+    "table": "raw_observations",
+    "field": "source_record_id",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "all",
+    "definition": "Native listing, item, product, document or event ID.",
+    "derivation_rule": "Prefer displayed/API ID over URL parsing."
+  },
+  {
+    "table": "raw_observations",
+    "field": "source_record_type",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "all",
+    "definition": "listing, product, variant_market, sale, order, collection_review, article, post, comment, archive_snapshot.",
+    "derivation_rule": "Controlled value."
+  },
+  {
+    "table": "raw_observations",
+    "field": "requested_url",
+    "duckdb_type": "VARCHAR",
+    "required": "no",
+    "applies_to": "web",
+    "definition": "URL requested before redirects.",
+    "derivation_rule": "Capture input."
+  },
+  {
+    "table": "raw_observations",
+    "field": "final_url",
+    "duckdb_type": "VARCHAR",
+    "required": "no",
+    "applies_to": "web",
+    "definition": "Final URL after redirects.",
+    "derivation_rule": "Captured from browser/HTTP response."
+  },
+  {
+    "table": "raw_observations",
+    "field": "canonical_url",
+    "duckdb_type": "VARCHAR",
+    "required": "no",
+    "applies_to": "web",
+    "definition": "Canonicalized content URL.",
+    "derivation_rule": "Page canonical link or conservative normalization."
+  },
+  {
+    "table": "raw_observations",
+    "field": "observed_at",
+    "duckdb_type": "TIMESTAMPTZ",
+    "required": "yes",
+    "applies_to": "all",
+    "definition": "When the source was observed in UTC.",
+    "derivation_rule": "System clock at successful capture."
+  },
+  {
+    "table": "raw_observations",
+    "field": "http_status",
+    "duckdb_type": "INTEGER",
+    "required": "no",
+    "applies_to": "web",
+    "definition": "Final HTTP status when available.",
+    "derivation_rule": "Do not treat challenge pages as successful content."
+  },
+  {
+    "table": "raw_observations",
+    "field": "content_sha256",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "all",
+    "definition": "Hash of normalized raw payload.",
+    "derivation_rule": "Used for change detection and dedupe."
+  },
+  {
+    "table": "raw_observations",
+    "field": "raw_json",
+    "duckdb_type": "JSON",
+    "required": "no",
+    "applies_to": "API/export/derived",
+    "definition": "Original source payload or a lossless structured envelope.",
+    "derivation_rule": "Immutable."
+  },
+  {
+    "table": "raw_observations",
+    "field": "raw_html_path",
+    "duckdb_type": "VARCHAR",
+    "required": "no",
+    "applies_to": "page capture",
+    "definition": "Local path to raw HTML artifact.",
+    "derivation_rule": "Immutable local storage."
+  },
+  {
+    "table": "raw_observations",
+    "field": "visible_text_path",
+    "duckdb_type": "VARCHAR",
+    "required": "no",
+    "applies_to": "page capture",
+    "definition": "Local path to extracted visible text.",
+    "derivation_rule": "Immutable local storage."
+  },
+  {
+    "table": "raw_observations",
+    "field": "screenshot_path",
+    "duckdb_type": "VARCHAR",
+    "required": "no",
+    "applies_to": "page capture",
+    "definition": "Local path to full-page screenshot.",
+    "derivation_rule": "Immutable local storage."
+  },
+  {
+    "table": "resale_listings",
+    "field": "source",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "resale",
+    "definition": "Marketplace/service.",
+    "derivation_rule": "Partition key candidate."
+  },
+  {
+    "table": "resale_listings",
+    "field": "listing_id",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "listing",
+    "definition": "Native listing/item identifier.",
+    "derivation_rule": "Primary key with source."
+  },
+  {
+    "table": "resale_listings",
+    "field": "product_id",
+    "duckdb_type": "VARCHAR",
+    "required": "no",
+    "applies_to": "product/variant",
+    "definition": "Native product/catalog identifier.",
+    "derivation_rule": "Join key where source is product-grained."
+  },
+  {
+    "table": "resale_listings",
+    "field": "variant_id",
+    "duckdb_type": "VARCHAR",
+    "required": "no",
+    "applies_to": "variant",
+    "definition": "Native variant/size identifier.",
+    "derivation_rule": "Required for variant market snapshots."
+  },
+  {
+    "table": "resale_listings",
+    "field": "brand",
+    "duckdb_type": "VARCHAR",
+    "required": "no",
+    "applies_to": "resale",
+    "definition": "Canonical brand/house name.",
+    "derivation_rule": "Resolve through entity aliases; keep brand_raw."
+  },
+  {
+    "table": "resale_listings",
+    "field": "brand_raw",
+    "duckdb_type": "VARCHAR",
+    "required": "no",
+    "applies_to": "resale",
+    "definition": "Source-displayed brand.",
+    "derivation_rule": "Verbatim."
+  },
+  {
+    "table": "resale_listings",
+    "field": "designer_names",
+    "duckdb_type": "VARCHAR[]",
+    "required": "no",
+    "applies_to": "resale",
+    "definition": "Named designers/creative directors associated with the record.",
+    "derivation_rule": "Evidence-backed; do not assume brand founder."
+  },
+  {
+    "table": "resale_listings",
+    "field": "item_name",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "resale",
+    "definition": "Source listing/product title.",
+    "derivation_rule": "Verbatim source value."
+  },
+  {
+    "table": "resale_listings",
+    "field": "description",
+    "duckdb_type": "VARCHAR",
+    "required": "no",
+    "applies_to": "resale",
+    "definition": "Seller or platform description.",
+    "derivation_rule": "Verbatim; retain language."
+  },
+  {
+    "table": "resale_listings",
+    "field": "hashtags",
+    "duckdb_type": "VARCHAR[]",
+    "required": "no",
+    "applies_to": "resale",
+    "definition": "Platform hashtags/style tags.",
+    "derivation_rule": "Do not mix with model-extracted terms."
+  },
+  {
+    "table": "resale_listings",
+    "field": "department",
+    "duckdb_type": "VARCHAR",
+    "required": "no",
+    "applies_to": "resale",
+    "definition": "Source department/gender segment.",
+    "derivation_rule": "Preserve raw and normalized form."
+  },
+  {
+    "table": "resale_listings",
+    "field": "category",
+    "duckdb_type": "VARCHAR",
+    "required": "no",
+    "applies_to": "resale",
+    "definition": "Normalized top-level category.",
+    "derivation_rule": "Map from source path."
+  },
+  {
+    "table": "resale_listings",
+    "field": "subcategory",
+    "duckdb_type": "VARCHAR",
+    "required": "no",
+    "applies_to": "resale",
+    "definition": "Normalized subcategory/item type.",
+    "derivation_rule": "Map from source path."
+  },
+  {
+    "table": "resale_listings",
+    "field": "source_category_path",
+    "duckdb_type": "VARCHAR[]",
+    "required": "no",
+    "applies_to": "resale",
+    "definition": "Full source breadcrumb/taxonomy.",
+    "derivation_rule": "Verbatim labels."
+  },
+  {
+    "table": "resale_listings",
+    "field": "size_label",
+    "duckdb_type": "VARCHAR",
+    "required": "no",
+    "applies_to": "resale",
+    "definition": "Displayed size.",
+    "derivation_rule": "Verbatim."
+  },
+  {
+    "table": "resale_listings",
+    "field": "size_system",
+    "duckdb_type": "VARCHAR",
+    "required": "no",
+    "applies_to": "resale",
+    "definition": "US, UK, EU, JP, alpha, waist, footwear, one_size, unknown.",
+    "derivation_rule": "Controlled value."
+  },
+  {
+    "table": "resale_listings",
+    "field": "size_normalized",
+    "duckdb_type": "VARCHAR",
+    "required": "no",
+    "applies_to": "resale",
+    "definition": "Cross-market normalized size.",
+    "derivation_rule": "Derived with versioned mapping."
+  },
+  {
+    "table": "resale_listings",
+    "field": "condition_raw",
+    "duckdb_type": "VARCHAR",
+    "required": "no",
+    "applies_to": "resale",
+    "definition": "Displayed condition.",
+    "derivation_rule": "Verbatim."
+  },
+  {
+    "table": "resale_listings",
+    "field": "condition_norm",
+    "duckdb_type": "VARCHAR",
+    "required": "no",
+    "applies_to": "resale",
+    "definition": "new, new_with_tags, like_new, excellent, good, fair, poor, unknown.",
+    "derivation_rule": "Versioned mapping."
+  },
+  {
+    "table": "resale_listings",
+    "field": "condition_details",
+    "duckdb_type": "VARCHAR",
+    "required": "no",
+    "applies_to": "resale",
+    "definition": "Wear, defects and alteration text.",
+    "derivation_rule": "Evidence-preserving."
+  },
+  {
+    "table": "resale_listings",
+    "field": "colors",
+    "duckdb_type": "VARCHAR[]",
+    "required": "no",
+    "applies_to": "resale",
+    "definition": "Displayed and normalized colors.",
+    "derivation_rule": "Keep raw labels in raw_json."
+  },
+  {
+    "table": "resale_listings",
+    "field": "materials",
+    "duckdb_type": "VARCHAR[]",
+    "required": "no",
+    "applies_to": "resale",
+    "definition": "Materials/fabrication.",
+    "derivation_rule": "Structured or evidence-extracted."
+  },
+  {
+    "table": "resale_listings",
+    "field": "sku_style_code",
+    "duckdb_type": "VARCHAR",
+    "required": "no",
+    "applies_to": "resale",
+    "definition": "SKU, style ID or manufacturer code.",
+    "derivation_rule": "Strong entity-resolution key."
+  },
+  {
+    "table": "resale_listings",
+    "field": "seller_id",
+    "duckdb_type": "VARCHAR",
+    "required": "no",
+    "applies_to": "listing",
+    "definition": "Platform seller identifier/handle.",
+    "derivation_rule": "Platform pseudonym; minimize PII."
+  },
+  {
+    "table": "resale_listings",
+    "field": "seller_type",
+    "duckdb_type": "VARCHAR",
+    "required": "no",
+    "applies_to": "listing",
+    "definition": "individual, professional, platform_consignment, retailer, unknown.",
+    "derivation_rule": "Controlled value."
+  },
+  {
+    "table": "resale_listings",
+    "field": "seller_location_text",
+    "duckdb_type": "VARCHAR",
+    "required": "no",
+    "applies_to": "listing",
+    "definition": "Displayed seller/item location.",
+    "derivation_rule": "Verbatim, coarse."
+  },
+  {
+    "table": "resale_listings",
+    "field": "region",
+    "duckdb_type": "VARCHAR",
+    "required": "no",
+    "applies_to": "resale",
+    "definition": "Normalized analysis region.",
+    "derivation_rule": "Derived from permitted coarse location."
+  },
+  {
+    "table": "resale_listings",
+    "field": "country_code",
+    "duckdb_type": "VARCHAR",
+    "required": "no",
+    "applies_to": "resale",
+    "definition": "ISO 3166-1 alpha-2 country code.",
+    "derivation_rule": "Derived/structured."
+  },
+  {
+    "table": "resale_listings",
+    "field": "canonical_url",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "resale",
+    "definition": "Canonical page/API item URL.",
+    "derivation_rule": "Latest valid canonical URL."
+  },
+  {
+    "table": "listing_snapshots",
+    "field": "source",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "resale",
+    "definition": "Marketplace/service.",
+    "derivation_rule": "Partition key candidate."
+  },
+  {
+    "table": "listing_snapshots",
+    "field": "listing_id",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "listing",
+    "definition": "Listing/item key.",
+    "derivation_rule": "Foreign key to resale_listings."
+  },
+  {
+    "table": "listing_snapshots",
+    "field": "observed_at",
+    "duckdb_type": "TIMESTAMPTZ",
+    "required": "yes",
+    "applies_to": "listing/market",
+    "definition": "Snapshot time in UTC.",
+    "derivation_rule": "Part of primary key."
+  },
+  {
+    "table": "listing_snapshots",
+    "field": "status",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "listing",
+    "definition": "active, sold, reserved, deleted, expired, unavailable, unknown.",
+    "derivation_rule": "Explicit source state at observation."
+  },
+  {
+    "table": "listing_snapshots",
+    "field": "listed_at",
+    "duckdb_type": "TIMESTAMPTZ",
+    "required": "no",
+    "applies_to": "listing",
+    "definition": "Best-supported listing start time.",
+    "derivation_rule": "Never use observation time as listed_at."
+  },
+  {
+    "table": "listing_snapshots",
+    "field": "listed_at_precision",
+    "duckdb_type": "VARCHAR",
+    "required": "no",
+    "applies_to": "listing",
+    "definition": "exact, date, month, interval, relative, unknown.",
+    "derivation_rule": "Required when listed_at is populated/inferred."
+  },
+  {
+    "table": "listing_snapshots",
+    "field": "updated_at",
+    "duckdb_type": "TIMESTAMPTZ",
+    "required": "no",
+    "applies_to": "listing",
+    "definition": "Source update/bump time.",
+    "derivation_rule": "May be interval-derived."
+  },
+  {
+    "table": "listing_snapshots",
+    "field": "last_active_at",
+    "duckdb_type": "TIMESTAMPTZ",
+    "required": "no",
+    "applies_to": "listing",
+    "definition": "Last observation with active state.",
+    "derivation_rule": "Derived from snapshot history."
+  },
+  {
+    "table": "listing_snapshots",
+    "field": "first_sold_at",
+    "duckdb_type": "TIMESTAMPTZ",
+    "required": "no",
+    "applies_to": "listing",
+    "definition": "First observation with sold state.",
+    "derivation_rule": "Derived from snapshot history."
+  },
+  {
+    "table": "listing_snapshots",
+    "field": "sold_at",
+    "duckdb_type": "TIMESTAMPTZ",
+    "required": "no",
+    "applies_to": "listing/sale",
+    "definition": "Source-supported sale time.",
+    "derivation_rule": "Null unless source/export explicitly supports it."
+  },
+  {
+    "table": "listing_snapshots",
+    "field": "sold_at_precision",
+    "duckdb_type": "VARCHAR",
+    "required": "no",
+    "applies_to": "listing/sale",
+    "definition": "exact, date, interval, unknown.",
+    "derivation_rule": "Use interval if inferred from state transition."
+  },
+  {
+    "table": "listing_snapshots",
+    "field": "asking_price",
+    "duckdb_type": "DECIMAL(18,2)",
+    "required": "no",
+    "applies_to": "active listing",
+    "definition": "Displayed asking price.",
+    "derivation_rule": "Label-aware."
+  },
+  {
+    "table": "listing_snapshots",
+    "field": "original_price",
+    "duckdb_type": "DECIMAL(18,2)",
+    "required": "no",
+    "applies_to": "listing",
+    "definition": "Original/retail/previous price.",
+    "derivation_rule": "Store price_label_raw to disambiguate."
+  },
+  {
+    "table": "listing_snapshots",
+    "field": "sold_price",
+    "duckdb_type": "DECIMAL(18,2)",
+    "required": "no",
+    "applies_to": "sold listing",
+    "definition": "Explicit sold/transaction price.",
+    "derivation_rule": "Never copy ask into sold_price without an explicit sold label or authorized transaction."
+  },
+  {
+    "table": "listing_snapshots",
+    "field": "shipping_price",
+    "duckdb_type": "DECIMAL(18,2)",
+    "required": "no",
+    "applies_to": "listing",
+    "definition": "Displayed shipping charge.",
+    "derivation_rule": "Nullable; region-specific."
+  },
+  {
+    "table": "listing_snapshots",
+    "field": "lowest_ask",
+    "duckdb_type": "DECIMAL(18,2)",
+    "required": "no",
+    "applies_to": "market snapshot",
+    "definition": "Lowest ask quote.",
+    "derivation_rule": "Aggregate quote, not a listing sale."
+  },
+  {
+    "table": "listing_snapshots",
+    "field": "highest_bid",
+    "duckdb_type": "DECIMAL(18,2)",
+    "required": "no",
+    "applies_to": "market snapshot",
+    "definition": "Highest bid quote.",
+    "derivation_rule": "Aggregate quote."
+  },
+  {
+    "table": "listing_snapshots",
+    "field": "currency",
+    "duckdb_type": "VARCHAR",
+    "required": "conditional",
+    "applies_to": "pricing",
+    "definition": "ISO 4217 currency.",
+    "derivation_rule": "Required when any price is populated."
+  },
+  {
+    "table": "listing_snapshots",
+    "field": "likes_count",
+    "duckdb_type": "BIGINT",
+    "required": "no",
+    "applies_to": "listing",
+    "definition": "Likes/saves at observation.",
+    "derivation_rule": "Snapshot metric."
+  },
+  {
+    "table": "listing_snapshots",
+    "field": "comments_count",
+    "duckdb_type": "BIGINT",
+    "required": "no",
+    "applies_to": "listing",
+    "definition": "Visible comments at observation.",
+    "derivation_rule": "Snapshot metric."
+  },
+  {
+    "table": "listing_snapshots",
+    "field": "seller_metrics_json",
+    "duckdb_type": "JSON",
+    "required": "no",
+    "applies_to": "listing",
+    "definition": "Listings sold, ship time, rating and related snapshot fields.",
+    "derivation_rule": "Source-specific envelope."
+  },
+  {
+    "table": "listing_snapshots",
+    "field": "image_urls",
+    "duckdb_type": "VARCHAR[]",
+    "required": "no",
+    "applies_to": "listing/product",
+    "definition": "Observed image URLs.",
+    "derivation_rule": "Rights and retention rules apply."
+  },
+  {
+    "table": "listing_snapshots",
+    "field": "measurements_json",
+    "duckdb_type": "JSON",
+    "required": "no",
+    "applies_to": "listing/product",
+    "definition": "Source measurements and units.",
+    "derivation_rule": "Preserve raw values and normalized values separately."
+  },
+  {
+    "table": "sale_events",
+    "field": "sale_event_id",
+    "duckdb_type": "UUID",
+    "required": "yes",
+    "applies_to": "sale",
+    "definition": "Unique transaction/event row.",
+    "derivation_rule": "Generated."
+  },
+  {
+    "table": "sale_events",
+    "field": "source",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "sale",
+    "definition": "Marketplace/service.",
+    "derivation_rule": "Partition key candidate."
+  },
+  {
+    "table": "sale_events",
+    "field": "listing_id",
+    "duckdb_type": "VARCHAR",
+    "required": "no",
+    "applies_to": "sale",
+    "definition": "Listing/item key if available.",
+    "derivation_rule": "Nullable for aggregate-only sources."
+  },
+  {
+    "table": "sale_events",
+    "field": "product_id",
+    "duckdb_type": "VARCHAR",
+    "required": "no",
+    "applies_to": "sale",
+    "definition": "Product key.",
+    "derivation_rule": "Used for product-grained data."
+  },
+  {
+    "table": "sale_events",
+    "field": "variant_id",
+    "duckdb_type": "VARCHAR",
+    "required": "no",
+    "applies_to": "sale",
+    "definition": "Variant/size key.",
+    "derivation_rule": "Used for variant-grained data."
+  },
+  {
+    "table": "sale_events",
+    "field": "sold_at",
+    "duckdb_type": "TIMESTAMPTZ",
+    "required": "yes",
+    "applies_to": "sale",
+    "definition": "Transaction time or interval anchor.",
+    "derivation_rule": "Must carry precision."
+  },
+  {
+    "table": "sale_events",
+    "field": "sold_at_precision",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "sale",
+    "definition": "exact, date, interval.",
+    "derivation_rule": "No unknown events in finalized sale_events."
+  },
+  {
+    "table": "sale_events",
+    "field": "sold_price",
+    "duckdb_type": "DECIMAL(18,2)",
+    "required": "yes",
+    "applies_to": "sale",
+    "definition": "Explicit transaction price.",
+    "derivation_rule": "Never inferred from ask."
+  },
+  {
+    "table": "sale_events",
+    "field": "currency",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "sale",
+    "definition": "ISO 4217 currency.",
+    "derivation_rule": "Required."
+  },
+  {
+    "table": "sale_events",
+    "field": "quantity",
+    "duckdb_type": "INTEGER",
+    "required": "yes",
+    "applies_to": "sale",
+    "definition": "Units in event.",
+    "derivation_rule": "Default 1 only when platform semantics guarantee one item."
+  },
+  {
+    "table": "sale_events",
+    "field": "evidence_observation_id",
+    "duckdb_type": "UUID",
+    "required": "yes",
+    "applies_to": "sale",
+    "definition": "Raw observation supporting the event.",
+    "derivation_rule": "Mandatory lineage."
+  },
+  {
+    "table": "collections",
+    "field": "collection_id",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "cultural",
+    "definition": "Stable internal collection ID.",
+    "derivation_rule": "House + normalized label + year + optional line."
+  },
+  {
+    "table": "collections",
+    "field": "brand",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "cultural",
+    "definition": "Canonical house/brand.",
+    "derivation_rule": "Entity-resolved."
+  },
+  {
+    "table": "collections",
+    "field": "designer_names",
+    "duckdb_type": "VARCHAR[]",
+    "required": "no",
+    "applies_to": "cultural",
+    "definition": "Credited designers/creative directors.",
+    "derivation_rule": "Time-aware."
+  },
+  {
+    "table": "collections",
+    "field": "collection_label_raw",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "cultural",
+    "definition": "Exact source label such as FALL 2006 READY-TO-WEAR.",
+    "derivation_rule": "Verbatim."
+  },
+  {
+    "table": "collections",
+    "field": "year",
+    "duckdb_type": "INTEGER",
+    "required": "no",
+    "applies_to": "cultural",
+    "definition": "Collection year.",
+    "derivation_rule": "Evidence-backed."
+  },
+  {
+    "table": "collections",
+    "field": "season_type",
+    "duckdb_type": "VARCHAR",
+    "required": "no",
+    "applies_to": "cultural",
+    "definition": "spring_summer, fall_winter, resort, pre_fall, couture, menswear, capsule, other.",
+    "derivation_rule": "Controlled value; not the analytical endpoint."
+  },
+  {
+    "table": "collections",
+    "field": "show_or_release_at",
+    "duckdb_type": "TIMESTAMPTZ",
+    "required": "no",
+    "applies_to": "cultural",
+    "definition": "Show/release date.",
+    "derivation_rule": "Precision tracked in source evidence."
+  },
+  {
+    "table": "collections",
+    "field": "city",
+    "duckdb_type": "VARCHAR",
+    "required": "no",
+    "applies_to": "cultural",
+    "definition": "Show city/location.",
+    "derivation_rule": "Nullable."
+  },
+  {
+    "table": "cultural_documents",
+    "field": "document_id",
+    "duckdb_type": "UUID",
+    "required": "yes",
+    "applies_to": "cultural",
+    "definition": "One source document/page.",
+    "derivation_rule": "Generated."
+  },
+  {
+    "table": "cultural_documents",
+    "field": "source",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "cultural",
+    "definition": "Vogue, brand site, press, Exa-discovered domain, Reddit, archive, etc.",
+    "derivation_rule": "Controlled source/domain."
+  },
+  {
+    "table": "cultural_documents",
+    "field": "canonical_url",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "cultural",
+    "definition": "Original source URL.",
+    "derivation_rule": "Canonicalized."
+  },
+  {
+    "table": "cultural_documents",
+    "field": "archived_url",
+    "duckdb_type": "VARCHAR",
+    "required": "no",
+    "applies_to": "cultural",
+    "definition": "Timestamped archive/replay URL.",
+    "derivation_rule": "Optional."
+  },
+  {
+    "table": "cultural_documents",
+    "field": "title",
+    "duckdb_type": "VARCHAR",
+    "required": "no",
+    "applies_to": "cultural",
+    "definition": "Document title.",
+    "derivation_rule": "Source metadata."
+  },
+  {
+    "table": "cultural_documents",
+    "field": "author",
+    "duckdb_type": "VARCHAR",
+    "required": "no",
+    "applies_to": "cultural",
+    "definition": "Byline/author.",
+    "derivation_rule": "Source metadata."
+  },
+  {
+    "table": "cultural_documents",
+    "field": "published_at",
+    "duckdb_type": "TIMESTAMPTZ",
+    "required": "no",
+    "applies_to": "cultural",
+    "definition": "Publication/event time.",
+    "derivation_rule": "Track precision."
+  },
+  {
+    "table": "cultural_documents",
+    "field": "retrieved_at",
+    "duckdb_type": "TIMESTAMPTZ",
+    "required": "yes",
+    "applies_to": "cultural",
+    "definition": "Retrieval time.",
+    "derivation_rule": "System clock."
+  },
+  {
+    "table": "cultural_documents",
+    "field": "document_type",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "cultural",
+    "definition": "contemporaneous_review, retrospective, campaign_copy, product_copy, interview, news, forum_post, comment, archive_snapshot.",
+    "derivation_rule": "Controlled value."
+  },
+  {
+    "table": "cultural_documents",
+    "field": "temporal_role",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "cultural",
+    "definition": "contemporaneous, retrospective, undated.",
+    "derivation_rule": "Prevents hindsight leakage."
+  },
+  {
+    "table": "cultural_documents",
+    "field": "text_path",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "cultural",
+    "definition": "Local immutable text artifact path.",
+    "derivation_rule": "Copyright-aware storage/access."
+  },
+  {
+    "table": "cultural_documents",
+    "field": "collection_ids",
+    "duckdb_type": "VARCHAR[]",
+    "required": "no",
+    "applies_to": "cultural",
+    "definition": "Candidate or verified collection links.",
+    "derivation_rule": "Each link also appears in entity_links with confidence."
+  },
+  {
+    "table": "fashion_entities",
+    "field": "entity_id",
+    "duckdb_type": "UUID",
+    "required": "yes",
+    "applies_to": "all",
+    "definition": "Canonical analytical entity.",
+    "derivation_rule": "Generated."
+  },
+  {
+    "table": "fashion_entities",
+    "field": "entity_type",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "all",
+    "definition": "brand, designer, collection, garment, silhouette, material, technique, treatment, inspiration, era, subculture, referenced_person, place, color, controversy, campaign_term.",
+    "derivation_rule": "Controlled but extensible."
+  },
+  {
+    "table": "fashion_entities",
+    "field": "canonical_name",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "all",
+    "definition": "Neutral canonical label.",
+    "derivation_rule": "Do not seed the ontology with favored designers or aesthetics."
+  },
+  {
+    "table": "fashion_entities",
+    "field": "aliases",
+    "duckdb_type": "VARCHAR[]",
+    "required": "no",
+    "applies_to": "all",
+    "definition": "Observed names, spellings and abbreviations.",
+    "derivation_rule": "Evidence-backed."
+  },
+  {
+    "table": "fashion_terms",
+    "field": "term_id",
+    "duckdb_type": "UUID",
+    "required": "yes",
+    "applies_to": "all",
+    "definition": "Canonical term/phrase ID.",
+    "derivation_rule": "Generated."
+  },
+  {
+    "table": "fashion_terms",
+    "field": "term_text",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "all",
+    "definition": "Observed phrase such as “surrealist-utilitarianism,” “washed leather” or an era reference.",
+    "derivation_rule": "Verbatim display form."
+  },
+  {
+    "table": "fashion_terms",
+    "field": "term_normalized",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "all",
+    "definition": "Normalized lookup form.",
+    "derivation_rule": "Versioned normalization."
+  },
+  {
+    "table": "fashion_terms",
+    "field": "term_type",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "all",
+    "definition": "marketing, inspiration, era, silhouette, garment, material, technique, treatment, color, reception_positive, reception_negative, controversy, adoption, resurgence, comparison, reference.",
+    "derivation_rule": "Controlled but extensible."
+  },
+  {
+    "table": "evidence_spans",
+    "field": "evidence_id",
+    "duckdb_type": "UUID",
+    "required": "yes",
+    "applies_to": "all",
+    "definition": "One cited span connecting a term/entity/relationship to a source.",
+    "derivation_rule": "Generated."
+  },
+  {
+    "table": "evidence_spans",
+    "field": "observation_or_document_id",
+    "duckdb_type": "UUID",
+    "required": "yes",
+    "applies_to": "all",
+    "definition": "Raw observation or cultural document.",
+    "derivation_rule": "Mandatory lineage."
+  },
+  {
+    "table": "evidence_spans",
+    "field": "quoted_text",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "all",
+    "definition": "Minimal relevant source excerpt.",
+    "derivation_rule": "Store only as permitted; keep short in user-facing outputs."
+  },
+  {
+    "table": "evidence_spans",
+    "field": "char_start",
+    "duckdb_type": "INTEGER",
+    "required": "no",
+    "applies_to": "text",
+    "definition": "Start offset in normalized source text.",
+    "derivation_rule": "Optional when offsets are stable."
+  },
+  {
+    "table": "evidence_spans",
+    "field": "char_end",
+    "duckdb_type": "INTEGER",
+    "required": "no",
+    "applies_to": "text",
+    "definition": "End offset in normalized source text.",
+    "derivation_rule": "Optional."
+  },
+  {
+    "table": "evidence_spans",
+    "field": "stance",
+    "duckdb_type": "VARCHAR",
+    "required": "no",
+    "applies_to": "cultural",
+    "definition": "positive, negative, mixed, neutral, controversial, descriptive.",
+    "derivation_rule": "Model-assisted; human-auditable."
+  },
+  {
+    "table": "evidence_spans",
+    "field": "confidence",
+    "duckdb_type": "DOUBLE",
+    "required": "yes",
+    "applies_to": "all",
+    "definition": "0–1 extraction/link confidence.",
+    "derivation_rule": "Calibrated on evaluation set."
+  },
+  {
+    "table": "fashion_relationships",
+    "field": "relationship_id",
+    "duckdb_type": "UUID",
+    "required": "yes",
+    "applies_to": "all",
+    "definition": "One subject-predicate-object relation.",
+    "derivation_rule": "Generated."
+  },
+  {
+    "table": "fashion_relationships",
+    "field": "subject_entity_id",
+    "duckdb_type": "UUID",
+    "required": "yes",
+    "applies_to": "all",
+    "definition": "Source entity.",
+    "derivation_rule": "Foreign key."
+  },
+  {
+    "table": "fashion_relationships",
+    "field": "predicate",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "all",
+    "definition": "inspired_by, references, designed_by, part_of_collection, uses_material, uses_technique, has_silhouette, compared_to, praised_for, criticized_for, controversial_for, resurges_as, influences.",
+    "derivation_rule": "Controlled but extensible."
+  },
+  {
+    "table": "fashion_relationships",
+    "field": "object_entity_id",
+    "duckdb_type": "UUID",
+    "required": "yes",
+    "applies_to": "all",
+    "definition": "Target entity.",
+    "derivation_rule": "Foreign key."
+  },
+  {
+    "table": "fashion_relationships",
+    "field": "valid_from",
+    "duckdb_type": "TIMESTAMPTZ",
+    "required": "no",
+    "applies_to": "all",
+    "definition": "Earliest supported relationship time.",
+    "derivation_rule": "Evidence-backed."
+  },
+  {
+    "table": "fashion_relationships",
+    "field": "valid_to",
+    "duckdb_type": "TIMESTAMPTZ",
+    "required": "no",
+    "applies_to": "all",
+    "definition": "End time where applicable.",
+    "derivation_rule": "Nullable."
+  },
+  {
+    "table": "fashion_relationships",
+    "field": "evidence_id",
+    "duckdb_type": "UUID",
+    "required": "yes",
+    "applies_to": "all",
+    "definition": "Supporting evidence span.",
+    "derivation_rule": "Mandatory lineage."
+  },
+  {
+    "table": "fashion_relationships",
+    "field": "confidence",
+    "duckdb_type": "DOUBLE",
+    "required": "yes",
+    "applies_to": "all",
+    "definition": "0–1 relationship confidence.",
+    "derivation_rule": "Versioned model/rule."
+  },
+  {
+    "table": "entity_links",
+    "field": "link_id",
+    "duckdb_type": "UUID",
+    "required": "yes",
+    "applies_to": "all",
+    "definition": "Connects listing/document to entity/collection/term.",
+    "derivation_rule": "Generated."
+  },
+  {
+    "table": "entity_links",
+    "field": "source_object_type",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "all",
+    "definition": "listing, product, sale_event, document, post, comment.",
+    "derivation_rule": "Controlled value."
+  },
+  {
+    "table": "entity_links",
+    "field": "source_object_id",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "all",
+    "definition": "Object key.",
+    "derivation_rule": "Source-aware."
+  },
+  {
+    "table": "entity_links",
+    "field": "entity_id",
+    "duckdb_type": "UUID",
+    "required": "yes",
+    "applies_to": "all",
+    "definition": "Linked entity.",
+    "derivation_rule": "Foreign key."
+  },
+  {
+    "table": "entity_links",
+    "field": "link_method",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "all",
+    "definition": "exact_id, alias, rule, embedding, llm, human.",
+    "derivation_rule": "Controlled value."
+  },
+  {
+    "table": "entity_links",
+    "field": "confidence",
+    "duckdb_type": "DOUBLE",
+    "required": "yes",
+    "applies_to": "all",
+    "definition": "0–1 link confidence.",
+    "derivation_rule": "Threshold by use case."
+  },
+  {
+    "table": "entity_links",
+    "field": "evidence_id",
+    "duckdb_type": "UUID",
+    "required": "no",
+    "applies_to": "all",
+    "definition": "Supporting span/attribute.",
+    "derivation_rule": "Required for non-exact semantic links."
+  },
+  {
+    "table": "embeddings",
+    "field": "embedding_id",
+    "duckdb_type": "UUID",
+    "required": "yes",
+    "applies_to": "semantic retrieval",
+    "definition": "Unique embedding record.",
+    "derivation_rule": "Generated."
+  },
+  {
+    "table": "embeddings",
+    "field": "object_type",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "semantic retrieval",
+    "definition": "listing, item, collection, document, evidence_span, image, term or entity.",
+    "derivation_rule": "Controlled value."
+  },
+  {
+    "table": "embeddings",
+    "field": "object_id",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "semantic retrieval",
+    "definition": "ID of the canonical DuckDB object.",
+    "derivation_rule": "Join key back to the analytical source of truth."
+  },
+  {
+    "table": "embeddings",
+    "field": "content_sha256",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "semantic retrieval",
+    "definition": "Hash of the exact text/image input.",
+    "derivation_rule": "Prevents stale or duplicate embeddings."
+  },
+  {
+    "table": "embeddings",
+    "field": "modality",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "semantic retrieval",
+    "definition": "text, image or multimodal.",
+    "derivation_rule": "Controlled value."
+  },
+  {
+    "table": "embeddings",
+    "field": "model_provider",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "semantic retrieval",
+    "definition": "Embedding provider or local model family.",
+    "derivation_rule": "Versioned."
+  },
+  {
+    "table": "embeddings",
+    "field": "model_name",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "semantic retrieval",
+    "definition": "Exact embedding model.",
+    "derivation_rule": "Versioned."
+  },
+  {
+    "table": "embeddings",
+    "field": "model_version",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "semantic retrieval",
+    "definition": "Pinned model/revision identifier.",
+    "derivation_rule": "Required for reproducibility."
+  },
+  {
+    "table": "embeddings",
+    "field": "vector_dimension",
+    "duckdb_type": "INTEGER",
+    "required": "yes",
+    "applies_to": "semantic retrieval",
+    "definition": "Embedding dimension.",
+    "derivation_rule": "Must match the LanceDB vector column."
+  },
+  {
+    "table": "embeddings",
+    "field": "generated_at",
+    "duckdb_type": "TIMESTAMPTZ",
+    "required": "yes",
+    "applies_to": "semantic retrieval",
+    "definition": "Embedding generation time.",
+    "derivation_rule": "System clock."
+  },
+  {
+    "table": "embeddings",
+    "field": "lancedb_table",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "semantic retrieval",
+    "definition": "LanceDB table containing the vector and retrieval metadata.",
+    "derivation_rule": "Physical locator; object_id remains the semantic join."
+  },
+  {
+    "table": "embeddings",
+    "field": "source_observation_id",
+    "duckdb_type": "UUID",
+    "required": "no",
+    "applies_to": "semantic retrieval",
+    "definition": "Raw observation supporting the embedded content.",
+    "derivation_rule": "Mandatory for source-derived objects."
+  },
+  {
+    "table": "signals_daily",
+    "field": "entity_id",
+    "duckdb_type": "UUID",
+    "required": "yes",
+    "applies_to": "analytics",
+    "definition": "Entity, collection, item, silhouette or term being scored.",
+    "derivation_rule": "Part of primary key."
+  },
+  {
+    "table": "signals_daily",
+    "field": "region_id",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "analytics",
+    "definition": "Analysis region.",
+    "derivation_rule": "Part of primary key; use global when not regionalized."
+  },
+  {
+    "table": "signals_daily",
+    "field": "signal_date",
+    "duckdb_type": "DATE",
+    "required": "yes",
+    "applies_to": "analytics",
+    "definition": "Historical signal date.",
+    "derivation_rule": "Part of primary key."
+  },
+  {
+    "table": "signals_daily",
+    "field": "as_of_at",
+    "duckdb_type": "TIMESTAMPTZ",
+    "required": "yes",
+    "applies_to": "analytics",
+    "definition": "Latest permissible source timestamp used in the feature row.",
+    "derivation_rule": "Enforces point-in-time correctness."
+  },
+  {
+    "table": "signals_daily",
+    "field": "grain",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "analytics",
+    "definition": "entity, collection, item, silhouette, term or relationship.",
+    "derivation_rule": "Controlled value."
+  },
+  {
+    "table": "signals_daily",
+    "field": "active_supply",
+    "duckdb_type": "BIGINT",
+    "required": "no",
+    "applies_to": "analytics",
+    "definition": "Active listing count.",
+    "derivation_rule": "Derived from the latest snapshot per listing as of the cutoff."
+  },
+  {
+    "table": "signals_daily",
+    "field": "sold_volume",
+    "duckdb_type": "DOUBLE",
+    "required": "no",
+    "applies_to": "analytics",
+    "definition": "Explicit sold quantity.",
+    "derivation_rule": "Derived from sale_events only."
+  },
+  {
+    "table": "signals_daily",
+    "field": "sell_through",
+    "duckdb_type": "DOUBLE",
+    "required": "no",
+    "applies_to": "analytics",
+    "definition": "Cohort sell-through rate.",
+    "derivation_rule": "Feature definition versioned."
+  },
+  {
+    "table": "signals_daily",
+    "field": "median_sold_price",
+    "duckdb_type": "DECIMAL(18,2)",
+    "required": "no",
+    "applies_to": "analytics",
+    "definition": "Condition/currency-adjusted median realized price.",
+    "derivation_rule": "Carry base currency and cohort metadata."
+  },
+  {
+    "table": "signals_daily",
+    "field": "price_velocity",
+    "duckdb_type": "DOUBLE",
+    "required": "no",
+    "applies_to": "analytics",
+    "definition": "Robust trailing log-price slope.",
+    "derivation_rule": "Minimum-sample flag required."
+  },
+  {
+    "table": "signals_daily",
+    "field": "ask_sale_spread",
+    "duckdb_type": "DOUBLE",
+    "required": "no",
+    "applies_to": "analytics",
+    "definition": "Comparable ask-to-recent-sale spread.",
+    "derivation_rule": "Never uses sales after as_of_at."
+  },
+  {
+    "table": "signals_daily",
+    "field": "volatility",
+    "duckdb_type": "DOUBLE",
+    "required": "no",
+    "applies_to": "analytics",
+    "definition": "Robust trailing price dispersion.",
+    "derivation_rule": "Minimum-sample flag required."
+  },
+  {
+    "table": "signals_daily",
+    "field": "term_momentum",
+    "duckdb_type": "DOUBLE",
+    "required": "no",
+    "applies_to": "analytics",
+    "definition": "Standardized trailing language momentum.",
+    "derivation_rule": "Keep channel-specific component fields in features_json."
+  },
+  {
+    "table": "signals_daily",
+    "field": "chatter_momentum",
+    "duckdb_type": "DOUBLE",
+    "required": "no",
+    "applies_to": "analytics",
+    "definition": "Standardized Reddit/social momentum.",
+    "derivation_rule": "Event-time inputs only."
+  },
+  {
+    "table": "signals_daily",
+    "field": "breakout_score",
+    "duckdb_type": "DOUBLE",
+    "required": "no",
+    "applies_to": "analytics",
+    "definition": "Joint current price, volume, sell-through and chatter acceleration.",
+    "derivation_rule": "Weights and model version required."
+  },
+  {
+    "table": "signals_daily",
+    "field": "resurgence_score",
+    "duckdb_type": "DOUBLE",
+    "required": "no",
+    "applies_to": "analytics",
+    "definition": "Renewed momentum after a supported historical association and dormant baseline.",
+    "derivation_rule": "Historical association evidence required."
+  },
+  {
+    "table": "signals_daily",
+    "field": "features_json",
+    "duckdb_type": "JSON",
+    "required": "yes",
+    "applies_to": "analytics",
+    "definition": "Complete feature vector, sample counts, confidence intervals and component flags.",
+    "derivation_rule": "Immutable per feature_version."
+  },
+  {
+    "table": "signals_daily",
+    "field": "feature_version",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "analytics",
+    "definition": "Metric code/definition version.",
+    "derivation_rule": "Required for backtests and comparisons."
+  },
+  {
+    "table": "query_traces",
+    "field": "query_trace_id",
+    "duckdb_type": "UUID",
+    "required": "yes",
+    "applies_to": "query assistant",
+    "definition": "One natural-language research request.",
+    "derivation_rule": "Generated."
+  },
+  {
+    "table": "query_traces",
+    "field": "user_query",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "query assistant",
+    "definition": "Original user question.",
+    "derivation_rule": "Verbatim."
+  },
+  {
+    "table": "query_traces",
+    "field": "parsed_intent_json",
+    "duckdb_type": "JSON",
+    "required": "yes",
+    "applies_to": "query assistant",
+    "definition": "Typed entities, terms, measures, filters, time and evidence needs.",
+    "derivation_rule": "Schema-validated."
+  },
+  {
+    "table": "query_traces",
+    "field": "resolved_entities_json",
+    "duckdb_type": "JSON",
+    "required": "yes",
+    "applies_to": "query assistant",
+    "definition": "Resolved entities/terms with candidate IDs and confidence.",
+    "derivation_rule": "Retain alternatives."
+  },
+  {
+    "table": "query_traces",
+    "field": "as_of_at",
+    "duckdb_type": "TIMESTAMPTZ",
+    "required": "yes",
+    "applies_to": "query assistant",
+    "definition": "Point-in-time cutoff for all local analytics.",
+    "derivation_rule": "Mandatory."
+  },
+  {
+    "table": "query_traces",
+    "field": "sql_text",
+    "duckdb_type": "VARCHAR",
+    "required": "no",
+    "applies_to": "query assistant",
+    "definition": "Final validated DuckDB SQL.",
+    "derivation_rule": "Read-only and allowlisted."
+  },
+  {
+    "table": "query_traces",
+    "field": "sql_ast_sha256",
+    "duckdb_type": "VARCHAR",
+    "required": "no",
+    "applies_to": "query assistant",
+    "definition": "Hash of validated SQL AST.",
+    "derivation_rule": "Audit field."
+  },
+  {
+    "table": "query_traces",
+    "field": "exa_request_ids",
+    "duckdb_type": "VARCHAR[]",
+    "required": "no",
+    "applies_to": "query assistant",
+    "definition": "Exa requests used to fill evidence gaps.",
+    "derivation_rule": "Join to persisted Exa query manifests."
+  },
+  {
+    "table": "query_traces",
+    "field": "evidence_ids",
+    "duckdb_type": "UUID[]",
+    "required": "yes",
+    "applies_to": "query assistant",
+    "definition": "Evidence spans supporting the answer.",
+    "derivation_rule": "Mandatory for factual claims."
+  },
+  {
+    "table": "query_traces",
+    "field": "answer_text",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "query assistant",
+    "definition": "Final user-facing answer.",
+    "derivation_rule": "Must distinguish calculation, source claim and inference."
+  },
+  {
+    "table": "query_traces",
+    "field": "answer_confidence",
+    "duckdb_type": "DOUBLE",
+    "required": "yes",
+    "applies_to": "query assistant",
+    "definition": "Calibrated 0–1 answer confidence.",
+    "derivation_rule": "Derived from data coverage, retrieval and claim support."
+  },
+  {
+    "table": "query_traces",
+    "field": "model_program_version",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "query assistant",
+    "definition": "LLM, DSPy program and routing version.",
+    "derivation_rule": "Required for reproducibility."
+  },
+  {
+    "table": "query_traces",
+    "field": "created_at",
+    "duckdb_type": "TIMESTAMPTZ",
+    "required": "yes",
+    "applies_to": "query assistant",
+    "definition": "Request completion time.",
+    "derivation_rule": "System clock."
+  },
+  {
+    "table": "evaluation_results",
+    "field": "eval_id",
+    "duckdb_type": "UUID",
+    "required": "yes",
+    "applies_to": "evaluation",
+    "definition": "One scored test example.",
+    "derivation_rule": "Generated."
+  },
+  {
+    "table": "evaluation_results",
+    "field": "task",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "evaluation",
+    "definition": "extraction, entity_link, collection_link, sql_generation, retrieval, citation or answer.",
+    "derivation_rule": "Controlled value."
+  },
+  {
+    "table": "evaluation_results",
+    "field": "dataset_version",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "evaluation",
+    "definition": "Pinned evaluation set.",
+    "derivation_rule": "Required."
+  },
+  {
+    "table": "evaluation_results",
+    "field": "input_id",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "evaluation",
+    "definition": "Evaluation example ID.",
+    "derivation_rule": "Stable within dataset_version."
+  },
+  {
+    "table": "evaluation_results",
+    "field": "expected_json",
+    "duckdb_type": "JSON",
+    "required": "yes",
+    "applies_to": "evaluation",
+    "definition": "Gold or rubric expectation.",
+    "derivation_rule": "Immutable for a versioned set."
+  },
+  {
+    "table": "evaluation_results",
+    "field": "predicted_json",
+    "duckdb_type": "JSON",
+    "required": "yes",
+    "applies_to": "evaluation",
+    "definition": "System result.",
+    "derivation_rule": "Immutable."
+  },
+  {
+    "table": "evaluation_results",
+    "field": "metric_name",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "evaluation",
+    "definition": "Exact match, F1, execution accuracy, recall@k, citation support, calibration, etc.",
+    "derivation_rule": "Controlled by task."
+  },
+  {
+    "table": "evaluation_results",
+    "field": "metric_value",
+    "duckdb_type": "DOUBLE",
+    "required": "yes",
+    "applies_to": "evaluation",
+    "definition": "Scored result.",
+    "derivation_rule": "Comparable only within metric/version."
+  },
+  {
+    "table": "evaluation_results",
+    "field": "model_name",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "evaluation",
+    "definition": "Model used.",
+    "derivation_rule": "Pinned."
+  },
+  {
+    "table": "evaluation_results",
+    "field": "program_version",
+    "duckdb_type": "VARCHAR",
+    "required": "yes",
+    "applies_to": "evaluation",
+    "definition": "Prompt/DSPy/FlockMTL program version.",
+    "derivation_rule": "Pinned."
+  },
+  {
+    "table": "evaluation_results",
+    "field": "retrieval_config_json",
+    "duckdb_type": "JSON",
+    "required": "no",
+    "applies_to": "evaluation",
+    "definition": "Embedding model, filters, top-k and reranker settings.",
+    "derivation_rule": "Required for retrieval/answer tasks."
+  },
+  {
+    "table": "evaluation_results",
+    "field": "cost_usd",
+    "duckdb_type": "DOUBLE",
+    "required": "no",
+    "applies_to": "evaluation",
+    "definition": "Model/API cost for the example.",
+    "derivation_rule": "Observed."
+  },
+  {
+    "table": "evaluation_results",
+    "field": "latency_ms",
+    "duckdb_type": "BIGINT",
+    "required": "no",
+    "applies_to": "evaluation",
+    "definition": "End-to-end or stage latency.",
+    "derivation_rule": "Observed."
+  },
+  {
+    "table": "evaluation_results",
+    "field": "created_at",
+    "duckdb_type": "TIMESTAMPTZ",
+    "required": "yes",
+    "applies_to": "evaluation",
+    "definition": "Evaluation time.",
+    "derivation_rule": "System clock."
+  }
+]

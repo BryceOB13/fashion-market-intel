@@ -1,0 +1,284 @@
+[
+  {
+    "domain": "availability_code",
+    "value": "P",
+    "meaning": "Observed on a normally accessible public page",
+    "used_by": "Field matrix"
+  },
+  {
+    "domain": "availability_code",
+    "value": "O",
+    "meaning": "Available through an official API",
+    "used_by": "Field matrix"
+  },
+  {
+    "domain": "availability_code",
+    "value": "E",
+    "meaning": "Available through an authorized account/export or seller-owned data",
+    "used_by": "Field matrix"
+  },
+  {
+    "domain": "availability_code",
+    "value": "A",
+    "meaning": "Aggregate/product/variant measure rather than an individual listing or sale",
+    "used_by": "Field matrix"
+  },
+  {
+    "domain": "availability_code",
+    "value": "T",
+    "meaning": "Derivable from text or archive, with evidence and uncertainty",
+    "used_by": "Field matrix"
+  },
+  {
+    "domain": "availability_code",
+    "value": "—",
+    "meaning": "Not observed or not available in the reviewed route",
+    "used_by": "Field matrix"
+  },
+  {
+    "domain": "capture_method",
+    "value": "official_api",
+    "meaning": "Sanctioned API response",
+    "used_by": "capture_runs"
+  },
+  {
+    "domain": "capture_method",
+    "value": "algolia_direct",
+    "meaning": "Publicly exposed read-only Algolia search response",
+    "used_by": "capture_runs"
+  },
+  {
+    "domain": "capture_method",
+    "value": "authorized_export",
+    "meaning": "Account/export data available within the configured source scope",
+    "used_by": "capture_runs"
+  },
+  {
+    "domain": "capture_method",
+    "value": "playwright_page",
+    "meaning": "Rendered page captured with the mandatory deterministic protocol",
+    "used_by": "capture_runs"
+  },
+  {
+    "domain": "capture_method",
+    "value": "manual_entry",
+    "meaning": "Human-entered record with page evidence",
+    "used_by": "capture_runs"
+  },
+  {
+    "domain": "capture_method",
+    "value": "local_archive",
+    "meaning": "Existing owned/local dataset",
+    "used_by": "capture_runs"
+  },
+  {
+    "domain": "status",
+    "value": "active",
+    "meaning": "Listing is buyable/offerable at observation",
+    "used_by": "listing_snapshots"
+  },
+  {
+    "domain": "status",
+    "value": "sold",
+    "meaning": "Source explicitly marks item sold",
+    "used_by": "listing_snapshots"
+  },
+  {
+    "domain": "status",
+    "value": "reserved",
+    "meaning": "Reserved/held state",
+    "used_by": "listing_snapshots"
+  },
+  {
+    "domain": "status",
+    "value": "expired",
+    "meaning": "Source explicitly marks expired",
+    "used_by": "listing_snapshots"
+  },
+  {
+    "domain": "status",
+    "value": "deleted",
+    "meaning": "Source explicitly marks deleted",
+    "used_by": "listing_snapshots"
+  },
+  {
+    "domain": "status",
+    "value": "unavailable",
+    "meaning": "Page/item unavailable without a supported sold classification",
+    "used_by": "listing_snapshots"
+  },
+  {
+    "domain": "status",
+    "value": "unknown",
+    "meaning": "Status cannot be determined",
+    "used_by": "listing_snapshots"
+  },
+  {
+    "domain": "timestamp_precision",
+    "value": "exact",
+    "meaning": "Exact date and time supplied by authoritative source",
+    "used_by": "lifecycle"
+  },
+  {
+    "domain": "timestamp_precision",
+    "value": "date",
+    "meaning": "Calendar date supplied; time unknown",
+    "used_by": "lifecycle"
+  },
+  {
+    "domain": "timestamp_precision",
+    "value": "month",
+    "meaning": "Month supplied; day/time unknown",
+    "used_by": "lifecycle"
+  },
+  {
+    "domain": "timestamp_precision",
+    "value": "interval",
+    "meaning": "Bounded by last-active and first-sold/first-unavailable observations",
+    "used_by": "lifecycle"
+  },
+  {
+    "domain": "timestamp_precision",
+    "value": "relative",
+    "meaning": "Only raw relative text is known",
+    "used_by": "lifecycle"
+  },
+  {
+    "domain": "timestamp_precision",
+    "value": "unknown",
+    "meaning": "No supported time value",
+    "used_by": "lifecycle"
+  },
+  {
+    "domain": "temporal_role",
+    "value": "contemporaneous",
+    "meaning": "Published during or near the original collection/release window",
+    "used_by": "cultural_documents"
+  },
+  {
+    "domain": "temporal_role",
+    "value": "retrospective",
+    "meaning": "Later interpretation, remembrance or resurgence coverage",
+    "used_by": "cultural_documents"
+  },
+  {
+    "domain": "temporal_role",
+    "value": "undated",
+    "meaning": "Publication time cannot be established",
+    "used_by": "cultural_documents"
+  },
+  {
+    "domain": "term_type",
+    "value": "marketing",
+    "meaning": "First-party or seller marketing language",
+    "used_by": "fashion_terms"
+  },
+  {
+    "domain": "term_type",
+    "value": "inspiration",
+    "meaning": "Named source of inspiration",
+    "used_by": "fashion_terms"
+  },
+  {
+    "domain": "term_type",
+    "value": "era",
+    "meaning": "Historical period/decade/movement reference",
+    "used_by": "fashion_terms"
+  },
+  {
+    "domain": "term_type",
+    "value": "silhouette",
+    "meaning": "Shape/proportion/form term",
+    "used_by": "fashion_terms"
+  },
+  {
+    "domain": "term_type",
+    "value": "material",
+    "meaning": "Fabric/material term",
+    "used_by": "fashion_terms"
+  },
+  {
+    "domain": "term_type",
+    "value": "technique",
+    "meaning": "Construction or making technique",
+    "used_by": "fashion_terms"
+  },
+  {
+    "domain": "term_type",
+    "value": "treatment",
+    "meaning": "Finish, distressing, wash, aging or surface treatment",
+    "used_by": "fashion_terms"
+  },
+  {
+    "domain": "term_type",
+    "value": "reception_positive",
+    "meaning": "Praise or desired feature",
+    "used_by": "fashion_terms"
+  },
+  {
+    "domain": "term_type",
+    "value": "reception_negative",
+    "meaning": "Criticism/dislike",
+    "used_by": "fashion_terms"
+  },
+  {
+    "domain": "term_type",
+    "value": "controversy",
+    "meaning": "Contested/controversial feature or event",
+    "used_by": "fashion_terms"
+  },
+  {
+    "domain": "term_type",
+    "value": "adoption",
+    "meaning": "Evidence of uptake or diffusion",
+    "used_by": "fashion_terms"
+  },
+  {
+    "domain": "term_type",
+    "value": "resurgence",
+    "meaning": "Evidence of renewed attention, demand or reuse",
+    "used_by": "fashion_terms"
+  },
+  {
+    "domain": "term_type",
+    "value": "comparison",
+    "meaning": "Comparison to another designer, era, work or collection",
+    "used_by": "fashion_terms"
+  },
+  {
+    "domain": "term_type",
+    "value": "reference",
+    "meaning": "Named person/place/subculture/art/music/film/object reference",
+    "used_by": "fashion_terms"
+  },
+  {
+    "domain": "seller_type",
+    "value": "individual",
+    "meaning": "Peer-to-peer individual seller",
+    "used_by": "resale_listings"
+  },
+  {
+    "domain": "seller_type",
+    "value": "professional",
+    "meaning": "Professional marketplace seller",
+    "used_by": "resale_listings"
+  },
+  {
+    "domain": "seller_type",
+    "value": "platform_consignment",
+    "meaning": "Platform is merchant/consignor interface",
+    "used_by": "resale_listings"
+  },
+  {
+    "domain": "seller_type",
+    "value": "retailer",
+    "meaning": "Retail business",
+    "used_by": "resale_listings"
+  },
+  {
+    "domain": "seller_type",
+    "value": "unknown",
+    "meaning": "Not determined",
+    "used_by": "resale_listings"
+  }
+]
