@@ -1,0 +1,17 @@
+[project]
+name = "streetwear-trend-detector"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=0.116.0",
+    "duckdb>=1.5.4",
+    "ipykernel>=7.3.0",
+    "jupyter>=1.1.1",
+    "matplotlib>=3.11.0",
+    "pandas>=3.0.3",
+    "pyarrow>=24.0.0",
+    "pytrends>=4.9.2",
+    "scikit-learn>=1.3",
+    "sentence-transformers>=5.6.0",
+    "streamlit>=1.59.1",
+]

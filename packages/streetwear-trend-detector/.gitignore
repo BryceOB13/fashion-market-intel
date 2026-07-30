@@ -1,0 +1,7 @@
+__pycache__/
+data/
+cache/
+logs_*.txt
+nohup.out
+colab/
+trends_colab.duckdb

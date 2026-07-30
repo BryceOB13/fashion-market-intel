@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "grailed-public-listing-extractor"
+version = "1.0.0"
+description = "Extract public Grailed listing fields with Selenium or saved HTML."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "beautifulsoup4>=4.13,<5",
+  "selenium>=4.34,<5"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.4,<10"
+]
+
+[project.scripts]
+grailed-extract = "grailed_extractor.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
