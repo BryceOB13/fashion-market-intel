@@ -1,0 +1,20 @@
+[
+  {
+    "expected_count": 412,
+    "filter_string": "(designers.name:\"Northfield Supply\") AND price >= 0 AND price < 120",
+    "partition_id": "9efd6d42136a2e4c88dcf91ff88a337638659e415a7c27ca328dde5f12b36e7d",
+    "status": "planned"
+  },
+  {
+    "expected_count": 388,
+    "filter_string": "(designers.name:\"Northfield Supply\") AND price >= 120 AND price < 1000000000",
+    "partition_id": "6d87546a51c1bdd3e432a49c4065155ba8422881bdf6fa23832bc0e98cd3cfe3",
+    "status": "planned"
+  },
+  {
+    "expected_count": 276,
+    "filter_string": "((designers.name:\"Harbor & Pine\") AND category_path:\"tops.sweaters_knitwear\") AND condition:\"is_gently_used\"",
+    "partition_id": "2f5bd3d452164027234fb928e820f6dd31c419677609e144a60bfefa824cf47e",
+    "status": "planned"
+  }
+]
