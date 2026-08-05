@@ -1,0 +1,9 @@
+[
+ {
+  "entity_id": "00000000-0000-4000-8000-0000000000e2",
+  "price_acceleration": 0.007044378025613337,
+  "current_sample_count": 5,
+  "prior_sample_count": 3,
+  "cohort_count": 1
+ }
+]

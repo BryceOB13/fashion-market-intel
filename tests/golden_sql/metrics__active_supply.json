@@ -1,0 +1,22 @@
+[
+ {
+  "entity_id": "00000000-0000-4000-8000-0000000000c1",
+  "active_supply": 2,
+  "sample_count": 2
+ },
+ {
+  "entity_id": "00000000-0000-4000-8000-0000000000c2",
+  "active_supply": 1,
+  "sample_count": 1
+ },
+ {
+  "entity_id": "00000000-0000-4000-8000-0000000000e1",
+  "active_supply": 3,
+  "sample_count": 3
+ },
+ {
+  "entity_id": "00000000-0000-4000-8000-0000000000e2",
+  "active_supply": 2,
+  "sample_count": 2
+ }
+]

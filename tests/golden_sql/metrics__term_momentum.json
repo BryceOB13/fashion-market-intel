@@ -1,0 +1,37 @@
+[
+ {
+  "entity_id": "00000000-0000-4000-8000-0000000000e1",
+  "channel": "reddit",
+  "channel_level": 0,
+  "term_momentum": null,
+  "sample_count": 2
+ },
+ {
+  "entity_id": "00000000-0000-4000-8000-0000000000e1",
+  "channel": "vogue",
+  "channel_level": 0,
+  "term_momentum": null,
+  "sample_count": 1
+ },
+ {
+  "entity_id": "00000000-0000-4000-8000-0000000000e1",
+  "channel": null,
+  "channel_level": 1,
+  "term_momentum": null,
+  "sample_count": 3
+ },
+ {
+  "entity_id": "00000000-0000-4000-8000-0000000000e2",
+  "channel": "vogue",
+  "channel_level": 0,
+  "term_momentum": null,
+  "sample_count": 1
+ },
+ {
+  "entity_id": "00000000-0000-4000-8000-0000000000e2",
+  "channel": null,
+  "channel_level": 1,
+  "term_momentum": null,
+  "sample_count": 1
+ }
+]

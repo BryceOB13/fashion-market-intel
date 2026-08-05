@@ -1,0 +1,29 @@
+[
+ {
+  "source_object_type": "listing",
+  "source_object_id": "grailed:l1",
+  "collection_id": "00000000-0000-4000-8000-0000000000c1",
+  "collection_name": "acme FW99",
+  "link_method": "exact_id",
+  "confidence": 0.95,
+  "evidence_id": null
+ },
+ {
+  "source_object_type": "listing",
+  "source_object_id": "grailed:l4",
+  "collection_id": "00000000-0000-4000-8000-0000000000c1",
+  "collection_name": "acme FW99",
+  "link_method": "text_evidence",
+  "confidence": 0.6,
+  "evidence_id": "00000000-0000-4000-8000-00000000ee01"
+ },
+ {
+  "source_object_type": "listing",
+  "source_object_id": "grailed:l5",
+  "collection_id": "00000000-0000-4000-8000-0000000000c2",
+  "collection_name": "nova SS24",
+  "link_method": "exact_id",
+  "confidence": 0.9,
+  "evidence_id": null
+ }
+]

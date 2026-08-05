@@ -1,0 +1,24 @@
+[
+ {
+  "entity_id": "00000000-0000-4000-8000-0000000000e1",
+  "condition_norm": null,
+  "size_normalized": null,
+  "cohort_level": 3,
+  "median_ask": 68.0,
+  "median_sale": 150.0,
+  "ask_count": 3,
+  "sale_count": 1,
+  "ask_sale_spread": -0.5466666666666666
+ },
+ {
+  "entity_id": "00000000-0000-4000-8000-0000000000e2",
+  "condition_norm": null,
+  "size_normalized": null,
+  "cohort_level": 3,
+  "median_ask": 110.0,
+  "median_sale": 115.5,
+  "ask_count": 1,
+  "sale_count": 6,
+  "ask_sale_spread": -0.047619047619047616
+ }
+]

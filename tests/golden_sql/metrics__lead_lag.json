@@ -1,0 +1,16 @@
+[
+ {
+  "entity_id": "00000000-0000-4000-8000-0000000000e1",
+  "region_id": "global",
+  "lag_days": 0,
+  "cross_correlation": 0.9972330715210669,
+  "sample_count": 10
+ },
+ {
+  "entity_id": "00000000-0000-4000-8000-0000000000e2",
+  "region_id": "global",
+  "lag_days": 0,
+  "cross_correlation": "NaN",
+  "sample_count": 12
+ }
+]

@@ -1,0 +1,30 @@
+[
+ {
+  "entity_id": "00000000-0000-4000-8000-0000000000c1",
+  "sold_units": 0,
+  "opening_active": 0,
+  "new_listings": 3,
+  "sell_through": 0.0
+ },
+ {
+  "entity_id": "00000000-0000-4000-8000-0000000000c2",
+  "sold_units": 1,
+  "opening_active": 0,
+  "new_listings": 1,
+  "sell_through": 1.0
+ },
+ {
+  "entity_id": "00000000-0000-4000-8000-0000000000e1",
+  "sold_units": 2,
+  "opening_active": 1,
+  "new_listings": 3,
+  "sell_through": 0.5
+ },
+ {
+  "entity_id": "00000000-0000-4000-8000-0000000000e2",
+  "sold_units": 7,
+  "opening_active": 1,
+  "new_listings": 4,
+  "sell_through": 1.4
+ }
+]

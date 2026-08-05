@@ -1,0 +1,50 @@
+[
+ {
+  "entity_id": "00000000-0000-4000-8000-0000000000e1",
+  "condition_norm": null,
+  "size_normalized": null,
+  "cohort_level": 3,
+  "median_sold_price": 150.0,
+  "sample_count": 1
+ },
+ {
+  "entity_id": "00000000-0000-4000-8000-0000000000e1",
+  "condition_norm": null,
+  "size_normalized": null,
+  "cohort_level": 0,
+  "median_sold_price": 150.0,
+  "sample_count": 1
+ },
+ {
+  "entity_id": "00000000-0000-4000-8000-0000000000e2",
+  "condition_norm": null,
+  "size_normalized": null,
+  "cohort_level": 3,
+  "median_sold_price": 115.5,
+  "sample_count": 6
+ },
+ {
+  "entity_id": "00000000-0000-4000-8000-0000000000e2",
+  "condition_norm": "good",
+  "size_normalized": "l",
+  "cohort_level": 0,
+  "median_sold_price": 110.0,
+  "sample_count": 3
+ },
+ {
+  "entity_id": "00000000-0000-4000-8000-0000000000e2",
+  "condition_norm": "good",
+  "size_normalized": "m",
+  "cohort_level": 0,
+  "median_sold_price": 110.0,
+  "sample_count": 2
+ },
+ {
+  "entity_id": "00000000-0000-4000-8000-0000000000e2",
+  "condition_norm": null,
+  "size_normalized": null,
+  "cohort_level": 0,
+  "median_sold_price": 300.0,
+  "sample_count": 1
+ }
+]

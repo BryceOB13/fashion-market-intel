@@ -1,0 +1,22 @@
+[
+ {
+  "dup_class": "platform_duplicate",
+  "flagged_rows": 1,
+  "groups": 1,
+  "listings": 1,
+  "decided_rows": 1,
+  "pending_review_rows": 0,
+  "min_confidence": 0.98,
+  "max_confidence": 0.98
+ },
+ {
+  "dup_class": "same_garment",
+  "flagged_rows": 2,
+  "groups": 2,
+  "listings": 2,
+  "decided_rows": 1,
+  "pending_review_rows": 1,
+  "min_confidence": 0.72,
+  "max_confidence": 0.9
+ }
+]

@@ -1,0 +1,30 @@
+[
+ {
+  "observation_id": "00000000-0000-4000-8000-00000000ab04",
+  "source": "Grailed",
+  "source_record_id": "l9",
+  "source_record_type": "listing",
+  "content_sha256": "sha-dup",
+  "record_scope": "l9",
+  "observed_at": "2026-03-03T12:00:00+00:00",
+  "url": "https://grailed.com/listings/l9",
+  "rn": 1,
+  "group_size": 2,
+  "kept_observation_id": "00000000-0000-4000-8000-00000000ab04",
+  "kept_observed_at": "2026-03-03T12:00:00+00:00"
+ },
+ {
+  "observation_id": "00000000-0000-4000-8000-00000000ab05",
+  "source": "Grailed",
+  "source_record_id": "l9",
+  "source_record_type": "listing",
+  "content_sha256": "sha-dup",
+  "record_scope": "l9",
+  "observed_at": "2026-03-22T12:00:00+00:00",
+  "url": "https://grailed.com/listings/l9",
+  "rn": 2,
+  "group_size": 2,
+  "kept_observation_id": "00000000-0000-4000-8000-00000000ab04",
+  "kept_observed_at": "2026-03-03T12:00:00+00:00"
+ }
+]

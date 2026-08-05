@@ -1,0 +1,20 @@
+[
+ {
+  "entity_id": "00000000-0000-4000-8000-0000000000c1",
+  "inventory_age_days": 47.0,
+  "sample_count": 2,
+  "precise_sample_count": 2
+ },
+ {
+  "entity_id": "00000000-0000-4000-8000-0000000000e1",
+  "inventory_age_days": 75.0,
+  "sample_count": 1,
+  "precise_sample_count": 1
+ },
+ {
+  "entity_id": "00000000-0000-4000-8000-0000000000e2",
+  "inventory_age_days": 19.0,
+  "sample_count": 1,
+  "precise_sample_count": 1
+ }
+]

@@ -1,0 +1,24 @@
+[
+ {
+  "entity_id": "00000000-0000-4000-8000-0000000000e1",
+  "region_id": "global",
+  "signal_date": "2026-03-26",
+  "breakout_score": 0.125,
+  "price_acceleration": 0.0,
+  "volume_acceleration": 0.2,
+  "sell_through_delta": 0.05,
+  "chatter_acceleration": 0.25,
+  "weights_version": "equal_v1"
+ },
+ {
+  "entity_id": "00000000-0000-4000-8000-0000000000e2",
+  "region_id": "global",
+  "signal_date": "2026-03-26",
+  "breakout_score": 0.015,
+  "price_acceleration": 0.02,
+  "volume_acceleration": 0.01,
+  "sell_through_delta": 0.0,
+  "chatter_acceleration": 0.03,
+  "weights_version": "equal_v1"
+ }
+]

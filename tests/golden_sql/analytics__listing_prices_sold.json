@@ -1,0 +1,90 @@
+[
+ {
+  "source": "grailed",
+  "listing_id": "l10",
+  "brand": "nova",
+  "category": "outerwear",
+  "subcategory": "jackets",
+  "size_normalized": "m",
+  "condition_norm": "good",
+  "price": 95.0,
+  "priced_at": "2026-03-18T12:00:00+00:00"
+ },
+ {
+  "source": "grailed",
+  "listing_id": "l9",
+  "brand": "nova",
+  "category": "outerwear",
+  "subcategory": "jackets",
+  "size_normalized": "m",
+  "condition_norm": "good",
+  "price": 125.0,
+  "priced_at": "2026-03-21T12:00:00+00:00"
+ },
+ {
+  "source": "grailed",
+  "listing_id": "l14",
+  "brand": "nova",
+  "category": "tops",
+  "subcategory": "tees",
+  "size_normalized": "l",
+  "condition_norm": "good",
+  "price": 90.0,
+  "priced_at": "2026-02-05T12:00:00+00:00"
+ },
+ {
+  "source": "grailed",
+  "listing_id": "l15",
+  "brand": "nova",
+  "category": "tops",
+  "subcategory": "tees",
+  "size_normalized": "l",
+  "condition_norm": "good",
+  "price": 95.0,
+  "priced_at": "2026-02-12T12:00:00+00:00"
+ },
+ {
+  "source": "grailed",
+  "listing_id": "l16",
+  "brand": "nova",
+  "category": "tops",
+  "subcategory": "tees",
+  "size_normalized": "l",
+  "condition_norm": "good",
+  "price": 99.0,
+  "priced_at": "2026-02-20T12:00:00+00:00"
+ },
+ {
+  "source": "grailed",
+  "listing_id": "l11",
+  "brand": "nova",
+  "category": "tops",
+  "subcategory": "tees",
+  "size_normalized": "l",
+  "condition_norm": "good",
+  "price": 100.0,
+  "priced_at": "2026-03-08T12:00:00+00:00"
+ },
+ {
+  "source": "grailed",
+  "listing_id": "l12",
+  "brand": "nova",
+  "category": "tops",
+  "subcategory": "tees",
+  "size_normalized": "l",
+  "condition_norm": "good",
+  "price": 110.0,
+  "priced_at": "2026-03-15T12:00:00+00:00"
+ },
+ {
+  "source": "grailed",
+  "listing_id": "l13",
+  "brand": "nova",
+  "category": "tops",
+  "subcategory": "tees",
+  "size_normalized": "l",
+  "condition_norm": "good",
+  "price": 121.0,
+  "priced_at": "2026-03-22T12:00:00+00:00"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "entity_id": "00000000-0000-4000-8000-0000000000c2",
+  "volume_acceleration": 0.6931471805599453,
+  "current_growth": 0.6931471805599453,
+  "prior_growth": 0.0,
+  "current_volume": 1,
+  "prior_volume": 0,
+  "prior2_volume": 0,
+  "sample_count": 1
+ },
+ {
+  "entity_id": "00000000-0000-4000-8000-0000000000e1",
+  "volume_acceleration": 1.791759469228055,
+  "current_growth": 1.0986122886681098,
+  "prior_growth": -0.6931471805599453,
+  "current_volume": 2,
+  "prior_volume": 0,
+  "prior2_volume": 1,
+  "sample_count": 3
+ },
+ {
+  "entity_id": "00000000-0000-4000-8000-0000000000e2",
+  "volume_acceleration": 0.6931471805599452,
+  "current_growth": 0.6931471805599452,
+  "prior_growth": 0.0,
+  "current_volume": 7,
+  "prior_volume": 3,
+  "prior2_volume": 3,
+  "sample_count": 11
+ }
+]

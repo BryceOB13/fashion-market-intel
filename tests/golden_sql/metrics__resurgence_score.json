@@ -1,0 +1,9 @@
+[
+ {
+  "entity_id": "00000000-0000-4000-8000-0000000000e1",
+  "region_id": "global",
+  "signal_date": "2026-03-26",
+  "resurgence_score": 0.13,
+  "baseline_events": 1
+ }
+]

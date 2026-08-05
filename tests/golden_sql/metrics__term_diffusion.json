@@ -1,0 +1,22 @@
+[
+ {
+  "entity_id": "00000000-0000-4000-8000-0000000000e1",
+  "channels_current": 2,
+  "channels_prior": 0,
+  "total_channels": 3,
+  "diffusion_share": 0.6666666666666666,
+  "prior_share": 0.0,
+  "adoption_rate_change": 0.6666666666666666,
+  "sample_count": 3
+ },
+ {
+  "entity_id": "00000000-0000-4000-8000-0000000000e2",
+  "channels_current": 1,
+  "channels_prior": 1,
+  "total_channels": 3,
+  "diffusion_share": 0.3333333333333333,
+  "prior_share": 0.3333333333333333,
+  "adoption_rate_change": 0.0,
+  "sample_count": 2
+ }
+]

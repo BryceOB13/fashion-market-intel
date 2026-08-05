@@ -1,0 +1,57 @@
+[
+ {
+  "source": "grailed",
+  "listing_id": "l5",
+  "brand": "acme-archive",
+  "category": "outerwear",
+  "subcategory": "jackets",
+  "size_normalized": "m",
+  "condition_norm": "used",
+  "price": 60.0,
+  "priced_at": "2026-03-10T12:00:00+00:00"
+ },
+ {
+  "source": "grailed",
+  "listing_id": "l8",
+  "brand": "acme-archive",
+  "category": "outerwear",
+  "subcategory": "jackets",
+  "size_normalized": "m",
+  "condition_norm": "used",
+  "price": 68.0,
+  "priced_at": "2026-03-26T12:00:00+00:00"
+ },
+ {
+  "source": "grailed",
+  "listing_id": "l7",
+  "brand": "acme-archive",
+  "category": "outerwear",
+  "subcategory": "jackets",
+  "size_normalized": "m",
+  "condition_norm": "used",
+  "price": 72.0,
+  "priced_at": "2026-02-10T12:00:00+00:00"
+ },
+ {
+  "source": "grailed",
+  "listing_id": "l1",
+  "brand": "acme-archive",
+  "category": "outerwear",
+  "subcategory": "jackets",
+  "size_normalized": "m",
+  "condition_norm": "used",
+  "price": 80.0,
+  "priced_at": "2026-03-25T12:00:00+00:00"
+ },
+ {
+  "source": "grailed",
+  "listing_id": "l4",
+  "brand": "nova",
+  "category": "outerwear",
+  "subcategory": "jackets",
+  "size_normalized": "m",
+  "condition_norm": "used",
+  "price": 110.0,
+  "priced_at": "2026-03-28T12:00:00+00:00"
+ }
+]

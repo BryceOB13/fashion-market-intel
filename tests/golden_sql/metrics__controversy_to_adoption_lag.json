@@ -1,0 +1,8 @@
+[
+ {
+  "entity_id": "00000000-0000-4000-8000-0000000000e1",
+  "first_controversy_at": "2025-11-01T12:00:00+00:00",
+  "adoption_at": "2026-03-14",
+  "controversy_to_adoption_lag_days": 133
+ }
+]
