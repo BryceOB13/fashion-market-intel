@@ -1,0 +1,113 @@
+# Prefect deployment configuration for the FMI Grailed engine.
+# Deploy with: uv run prefect deploy --all
+name: fashion-market-intel
+prefect-version: ">=3.0"
+
+# Serverless runners get their working tree from a clone, not from a path on
+# a workstation. This is also why data/manifests/ is exempted in .gitignore:
+# a partition manifest reaches the runner only if it is committed.
+# This repository is public, so the clone step needs no credential. A private
+# fork would add an `access_token` resolved from a Secret block at run time
+# (never a literal here).
+pull:
+- prefect.deployments.steps.git_clone:
+    id: clone-step
+    repository: https://github.com/BryceOB13/fashion-market-intel.git
+    branch: main
+# This project uses a src/ layout, and the runner puts the CLONE ROOT on
+# sys.path -- not src/ -- so `import fmi` fails no matter what PYTHONPATH
+# says. Installing the cloned tree is the fix that does not depend on path
+# semantics: hatchling maps packages = ["src/fmi"], so fmi lands in
+# site-packages properly. --no-deps because pip_packages already resolved
+# the dependencies and re-resolving them here would double the cold start.
+- prefect.deployments.steps.run_shell_script:
+    # Run FROM the clone and install ".", rather than passing the directory
+    # as an argument: git_clone reports a bare directory name, and pip reads
+    # a bare name as a PACKAGE to fetch from an index, not a local path
+    # ("No matching distribution found for fashion-market-intel-main").
+    directory: "{{ clone-step.directory }}"
+    script: pip install --no-deps .
+    stream_output: true
+
+definitions:
+  # Resolved from Prefect Cloud Secret blocks at runtime by the runner, so
+  # secret values are never stored in the deployment or in the repository.
+  job_variables: &fmi_env
+    # The Serverless image is prefecthq/prefect-client, which carries Prefect
+    # and nothing else; the project's own dependencies are installed per run.
+    # playwright is deliberately absent -- Chromium needs root apt installs
+    # that managed execution does not permit, so the browser fallback cannot
+    # run from these deployments. It needs a process worker with Chromium
+    # installed; no deployment in this file targets one.
+    pip_packages:
+    - duckdb>=1.1
+    - pydantic>=2.7
+    - sqlglot>=25.0
+    - httpx>=0.27
+    - python-dateutil>=2.9
+    - typer>=0.12
+    - psycopg[binary]>=3.2
+    - boto3>=1.34
+    - pyarrow>=17.0
+    - pandas>=2.0
+    # NO SECRETS HERE, deliberately. A {{ prefect.blocks.secret.* }} template
+    # in this file is resolved at DEPLOY time and the literal value is written
+    # into the deployment record, where `prefect deployment inspect` prints it
+    # in clear text. The flow calls load_runtime_secrets() instead, which reads
+    # the blocks per run: the deployment stores only block names, and rotating
+    # a credential takes effect on the next run with no redeploy.
+    env:
+      # Only non-secret configuration belongs in this block.
+      # Arms load_runtime_secrets(). It is opt-in so that a local run or test
+      # cannot pull the production blocks and silently repoint the database.
+      FMI_LOAD_RUNTIME_SECRETS: "1"
+      NO_PROXY: "api.prefect.cloud,.prefect.cloud,.neon.tech,.r2.cloudflarestorage.com,localhost,127.0.0.1"
+      FMI_ALGOLIA_RATE_LIMIT: "0.5"
+
+deployments:
+- name: grailed-daily-incremental
+  entrypoint: src/fmi/orchestration/prefect_flows.py:grailed_daily_incremental
+  work_pool:
+    name: fmi-serverless
+    job_variables: *fmi_env
+  schedules:
+  - cron: "0 6 * * *"  # Daily at 6 AM UTC
+    timezone: "UTC"
+  # MANIFESTS ARE NOT SHIPPED. The repository carries only a small synthetic
+  # example (data/manifests/grailed/partitions.example.json). The planner
+  # regenerates a real manifest: scripts/build_live_manifest.py writes
+  # partitions_live.json, and PartitionPlanner.plan_intelligently with
+  # save_manifest writes a multi-dimensional one. Commit the result to the
+  # copy you deploy from. When the file named here is absent, the flow plans
+  # the index by price interval at the start of the run and writes it there.
+  parameters:
+    index: "listings_active"
+    manifest_path: "data/manifests/grailed/partitions_live.json"
+    raw_dir: "data/raw/grailed"
+    db_path: "data/fmi.duckdb"
+    single_partition: false
+
+- name: grailed-full-backfill
+  entrypoint: src/fmi/orchestration/prefect_flows.py:grailed_full_backfill
+  work_pool:
+    name: fmi-serverless
+    job_variables: *fmi_env
+  # Manual trigger only: no schedules.
+  parameters:
+    index: "listings_active"
+    manifest_path: "data/manifests/grailed/partitions_multidim.json"
+    raw_dir: "data/raw/grailed"
+    db_path: "data/fmi.duckdb"
+    single_partition: false
+
+- name: nightly-corpus-export
+  entrypoint: src/fmi/orchestration/backup_flows.py:nightly_corpus_export
+  work_pool:
+    name: fmi-serverless
+    job_variables: *fmi_env
+  schedules:
+  # 07:30 UTC: after the 06:00 incremental has merged, so each night's
+  # current-month chunk includes that morning's rows. See docs/BACKUP.md.
+  - cron: "30 7 * * *"
+    timezone: "UTC"
+  parameters: {}
