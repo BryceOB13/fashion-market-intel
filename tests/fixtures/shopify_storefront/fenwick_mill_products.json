@@ -1,0 +1,228 @@
+{
+  "products": [
+    {
+      "id": 9000000011011,
+      "title": "Stripe Work Pant - Brown",
+      "handle": "stripe-work-pant-brown",
+      "body_html": "<p>A relaxed pleated pant in a woven stripe.</p><p>100% Cotton</p>",
+      "published_at": "2026-07-29T17:56:55-04:00",
+      "created_at": "2026-06-16T11:38:36-04:00",
+      "updated_at": "2026-08-05T18:14:17-04:00",
+      "vendor": "Handloom Co",
+      "product_type": "Trousers",
+      "tags": [
+        "MENS",
+        "SS26",
+        "sale"
+      ],
+      "variants": [
+        {
+          "id": 90000000110111,
+          "title": "30",
+          "option1": "30",
+          "option2": null,
+          "option3": null,
+          "sku": "STRIPE-1",
+          "requires_shipping": true,
+          "taxable": true,
+          "featured_image": null,
+          "available": false,
+          "price": "85.00",
+          "grams": 300,
+          "compare_at_price": "165.00",
+          "position": 1,
+          "product_id": 9000000011011,
+          "created_at": "2026-06-16T11:38:36-04:00",
+          "updated_at": "2026-08-05T18:14:17-04:00"
+        },
+        {
+          "id": 90000000110112,
+          "title": "32",
+          "option1": "32",
+          "option2": null,
+          "option3": null,
+          "sku": "STRIPE-2",
+          "requires_shipping": true,
+          "taxable": true,
+          "featured_image": null,
+          "available": true,
+          "price": "85.00",
+          "grams": 300,
+          "compare_at_price": "165.00",
+          "position": 2,
+          "product_id": 9000000011011,
+          "created_at": "2026-06-16T11:38:36-04:00",
+          "updated_at": "2026-08-05T18:14:17-04:00"
+        },
+        {
+          "id": 90000000110113,
+          "title": "34",
+          "option1": "34",
+          "option2": null,
+          "option3": null,
+          "sku": "STRIPE-3",
+          "requires_shipping": true,
+          "taxable": true,
+          "featured_image": null,
+          "available": true,
+          "price": "95.00",
+          "grams": 300,
+          "compare_at_price": "165.00",
+          "position": 3,
+          "product_id": 9000000011011,
+          "created_at": "2026-06-16T11:38:36-04:00",
+          "updated_at": "2026-08-05T18:14:17-04:00"
+        }
+      ],
+      "images": [],
+      "options": [
+        {
+          "name": "Size",
+          "position": 1,
+          "values": [
+            "30",
+            "32",
+            "34"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9000000012012,
+      "title": "Penny Loafer - Chocolate",
+      "handle": "penny-loafer-chocolate",
+      "body_html": "<p>A leather penny loafer, handcrafted in Guatemala.</p>",
+      "published_at": "2026-07-29T17:56:55-04:00",
+      "created_at": "2026-06-16T11:38:36-04:00",
+      "updated_at": "2026-08-05T18:14:17-04:00",
+      "vendor": "Shoemaker E",
+      "product_type": "Footwear",
+      "tags": [
+        "MENS"
+      ],
+      "variants": [
+        {
+          "id": 90000000120121,
+          "title": "9",
+          "option1": "9",
+          "option2": null,
+          "option3": null,
+          "sku": "PENNY--1",
+          "requires_shipping": true,
+          "taxable": true,
+          "featured_image": null,
+          "available": true,
+          "price": "165.00",
+          "grams": 300,
+          "compare_at_price": "0.00",
+          "position": 1,
+          "product_id": 9000000012012,
+          "created_at": "2026-06-16T11:38:36-04:00",
+          "updated_at": "2026-08-05T18:14:17-04:00"
+        }
+      ],
+      "images": [],
+      "options": [
+        {
+          "name": "Size",
+          "position": 1,
+          "values": [
+            "9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9000000013013,
+      "title": "Field Bomber - Indigo",
+      "handle": "field-bomber-indigo",
+      "body_html": "<p>A hand-dyed bomber jacket.</p><p>100% cotton</p>",
+      "published_at": "2026-07-29T17:56:55-04:00",
+      "created_at": "2026-06-16T11:38:36-04:00",
+      "updated_at": "2026-08-05T18:14:17-04:00",
+      "vendor": "Fenwick Mill",
+      "product_type": "Outerwear",
+      "tags": [
+        "MENS",
+        "PF26CORE"
+      ],
+      "variants": [
+        {
+          "id": 90000000130131,
+          "title": "M",
+          "option1": "M",
+          "option2": null,
+          "option3": null,
+          "sku": "GRAIN--1",
+          "requires_shipping": true,
+          "taxable": true,
+          "featured_image": null,
+          "available": true,
+          "price": "1395.00",
+          "grams": 300,
+          "compare_at_price": "315.16",
+          "position": 1,
+          "product_id": 9000000013013,
+          "created_at": "2026-06-16T11:38:36-04:00",
+          "updated_at": "2026-08-05T18:14:17-04:00"
+        }
+      ],
+      "images": [],
+      "options": [
+        {
+          "name": "Size",
+          "position": 1,
+          "values": [
+            "M"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9000000014014,
+      "title": "Bench Shirt - Ecru",
+      "handle": "bench-shirt-ecru",
+      "body_html": "<p>A boxy shirt with chain-stitched details.</p><p>100% cotton</p>",
+      "published_at": "2026-07-29T17:56:55-04:00",
+      "created_at": "2026-06-16T11:38:36-04:00",
+      "updated_at": "2026-08-05T18:14:17-04:00",
+      "vendor": "Fenwick Mill",
+      "product_type": "Shirts",
+      "tags": [
+        "MENS",
+        "PF26CORE"
+      ],
+      "variants": [
+        {
+          "id": 90000000140141,
+          "title": "M",
+          "option1": "M",
+          "option2": null,
+          "option3": null,
+          "sku": "PLANE--1",
+          "requires_shipping": true,
+          "taxable": true,
+          "featured_image": null,
+          "available": true,
+          "price": "225.00",
+          "grams": 300,
+          "compare_at_price": null,
+          "position": 1,
+          "product_id": 9000000014014,
+          "created_at": "2026-06-16T11:38:36-04:00",
+          "updated_at": "2026-08-05T18:14:17-04:00"
+        }
+      ],
+      "images": [],
+      "options": [
+        {
+          "name": "Size",
+          "position": 1,
+          "values": [
+            "M"
+          ]
+        }
+      ]
+    }
+  ]
+}

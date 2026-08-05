@@ -1,0 +1,498 @@
+{
+  "products": [
+    {
+      "id": 9000000001001,
+      "title": "Ribbed Sock - Charcoal",
+      "handle": "ribbed-sock-charcoal",
+      "body_html": "<p>Knit from a soft cotton-blend yarn with a marled finish for everyday wear.</p><ul><li>82% Cotton, 17% Polyamide, 1% Elastane</li><li>Made in Portugal</li></ul>",
+      "published_at": "2026-07-29T17:56:55-04:00",
+      "created_at": "2026-06-16T11:38:36-04:00",
+      "updated_at": "2026-08-05T18:14:17-04:00",
+      "vendor": "Mill A",
+      "product_type": "Socks",
+      "tags": [
+        "AW26",
+        "New Arrivals",
+        "socks"
+      ],
+      "variants": [
+        {
+          "id": 90000000010011,
+          "title": "OS",
+          "option1": "OS",
+          "option2": null,
+          "option3": null,
+          "sku": "RIBBED-1",
+          "requires_shipping": true,
+          "taxable": true,
+          "featured_image": null,
+          "available": true,
+          "price": "35.00",
+          "grams": 300,
+          "compare_at_price": null,
+          "position": 1,
+          "product_id": 9000000001001,
+          "created_at": "2026-06-16T11:38:36-04:00",
+          "updated_at": "2026-08-05T18:14:17-04:00"
+        }
+      ],
+      "images": [],
+      "options": [
+        {
+          "name": "Size",
+          "position": 1,
+          "values": [
+            "OS"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9000000002002,
+      "title": "Long Sleeve Polo - Oat",
+      "handle": "long-sleeve-polo-oat",
+      "body_html": "<p>A soft knit polo with a relaxed collar.</p><p>60% Baby Alpaca, 35% Recycled Polyamide, 5% Merino Wool</p><p>Made with care in Peru</p>",
+      "published_at": "2026-07-29T17:56:55-04:00",
+      "created_at": "2026-06-16T11:38:36-04:00",
+      "updated_at": "2026-08-05T18:14:17-04:00",
+      "vendor": "Knit House B",
+      "product_type": "Knitwear",
+      "tags": [
+        "AW26"
+      ],
+      "variants": [
+        {
+          "id": 90000000020021,
+          "title": "S",
+          "option1": "S",
+          "option2": null,
+          "option3": null,
+          "sku": "LONG-S-1",
+          "requires_shipping": true,
+          "taxable": true,
+          "featured_image": null,
+          "available": true,
+          "price": "245.00",
+          "grams": 300,
+          "compare_at_price": null,
+          "position": 1,
+          "product_id": 9000000002002,
+          "created_at": "2026-06-16T11:38:36-04:00",
+          "updated_at": "2026-08-05T18:14:17-04:00"
+        },
+        {
+          "id": 90000000020022,
+          "title": "M",
+          "option1": "M",
+          "option2": null,
+          "option3": null,
+          "sku": "LONG-S-2",
+          "requires_shipping": true,
+          "taxable": true,
+          "featured_image": null,
+          "available": true,
+          "price": "245.00",
+          "grams": 300,
+          "compare_at_price": null,
+          "position": 2,
+          "product_id": 9000000002002,
+          "created_at": "2026-06-16T11:38:36-04:00",
+          "updated_at": "2026-08-05T18:14:17-04:00"
+        }
+      ],
+      "images": [],
+      "options": [
+        {
+          "name": "Size",
+          "position": 1,
+          "values": [
+            "S",
+            "M"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9000000003003,
+      "title": "Expedition Parka - Navy",
+      "handle": "expedition-parka-navy",
+      "body_html": "<p>A down parka built with a partner outfitter.</p><p>Shell: 100% nylon</p><p>Down: 90-10% European duck down</p><p>Made in Japan</p>",
+      "published_at": "2026-07-29T17:56:55-04:00",
+      "created_at": "2026-06-16T11:38:36-04:00",
+      "updated_at": "2026-08-05T18:14:17-04:00",
+      "vendor": "Outfitter C",
+      "product_type": "Outerwear",
+      "tags": [
+        "AW26"
+      ],
+      "variants": [
+        {
+          "id": 90000000030031,
+          "title": "M",
+          "option1": "M",
+          "option2": null,
+          "option3": null,
+          "sku": "EXPEDI-1",
+          "requires_shipping": true,
+          "taxable": true,
+          "featured_image": null,
+          "available": true,
+          "price": "895.00",
+          "grams": 300,
+          "compare_at_price": null,
+          "position": 1,
+          "product_id": 9000000003003,
+          "created_at": "2026-06-16T11:38:36-04:00",
+          "updated_at": "2026-08-05T18:14:17-04:00"
+        }
+      ],
+      "images": [],
+      "options": [
+        {
+          "name": "Size",
+          "position": 1,
+          "values": [
+            "M"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9000000004004,
+      "title": "Camp Shirt - Pink Rayon",
+      "handle": "camp-shirt-pink-rayon",
+      "body_html": "<p>An open-collar shirt in a printed fabric woven in Japan.</p><ul><li>100% Rayon</li><li>Made in India</li></ul>",
+      "published_at": "2026-07-29T17:56:55-04:00",
+      "created_at": "2026-06-16T11:38:36-04:00",
+      "updated_at": "2026-08-05T18:14:17-04:00",
+      "vendor": "Harbor & Pine",
+      "product_type": "Shirts",
+      "tags": [
+        "plan-season-SS25",
+        "b_ss25_wave2"
+      ],
+      "variants": [
+        {
+          "id": 90000000040041,
+          "title": "M",
+          "option1": "M",
+          "option2": null,
+          "option3": null,
+          "sku": "CAMP-S-1",
+          "requires_shipping": true,
+          "taxable": true,
+          "featured_image": null,
+          "available": true,
+          "price": "180.00",
+          "grams": 300,
+          "compare_at_price": null,
+          "position": 1,
+          "product_id": 9000000004004,
+          "created_at": "2026-06-16T11:38:36-04:00",
+          "updated_at": "2026-08-05T18:14:17-04:00"
+        }
+      ],
+      "images": [],
+      "options": [
+        {
+          "name": "Size",
+          "position": 1,
+          "values": [
+            "M"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9000000005005,
+      "title": "Apron Loafer - Brown Suede",
+      "handle": "apron-loafer-brown-suede",
+      "body_html": "<p>A suede loafer, bench made in Calder's Westbridge factory.</p><p>Made in England.</p>",
+      "published_at": "2026-07-29T17:56:55-04:00",
+      "created_at": "2026-06-16T11:38:36-04:00",
+      "updated_at": "2026-08-05T18:14:17-04:00",
+      "vendor": "Shoemaker D",
+      "product_type": "Footwear",
+      "tags": [
+        "footwear"
+      ],
+      "variants": [
+        {
+          "id": 90000000050051,
+          "title": "9",
+          "option1": "9",
+          "option2": null,
+          "option3": null,
+          "sku": "SADDLE-1",
+          "requires_shipping": true,
+          "taxable": true,
+          "featured_image": null,
+          "available": true,
+          "price": "420.00",
+          "grams": 300,
+          "compare_at_price": null,
+          "position": 1,
+          "product_id": 9000000005005,
+          "created_at": "2026-06-16T11:38:36-04:00",
+          "updated_at": "2026-08-05T18:14:17-04:00"
+        }
+      ],
+      "images": [],
+      "options": [
+        {
+          "name": "Size",
+          "position": 1,
+          "values": [
+            "9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9000000006006,
+      "title": "Geometric Knit - Charcoal",
+      "handle": "geometric-knit-charcoal",
+      "body_html": "<p>A jacquard knit in charcoal grey.</p><p>100% Wool. Made in a family owned factory in Valdoro, Italy.</p>",
+      "published_at": "2026-07-29T17:56:55-04:00",
+      "created_at": "2026-06-16T11:38:36-04:00",
+      "updated_at": "2026-08-05T18:14:17-04:00",
+      "vendor": "Knit House B",
+      "product_type": "Knitwear",
+      "tags": [
+        "AW26"
+      ],
+      "variants": [
+        {
+          "id": 90000000060061,
+          "title": "L",
+          "option1": "L",
+          "option2": null,
+          "option3": null,
+          "sku": "GEOMET-1",
+          "requires_shipping": true,
+          "taxable": true,
+          "featured_image": null,
+          "available": true,
+          "price": "310.00",
+          "grams": 300,
+          "compare_at_price": null,
+          "position": 1,
+          "product_id": 9000000006006,
+          "created_at": "2026-06-16T11:38:36-04:00",
+          "updated_at": "2026-08-05T18:14:17-04:00"
+        }
+      ],
+      "images": [],
+      "options": [
+        {
+          "name": "Size",
+          "position": 1,
+          "values": [
+            "L"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9000000007007,
+      "title": "Poplin Shirt - Clay",
+      "handle": "poplin-shirt-clay",
+      "body_html": "<p>Our everyday shirt in crisp cotton poplin.</p><p>100% cotton.</p><p>Details: button-down collar, 100% cotton, machine wash.</p>",
+      "published_at": "2026-07-29T17:56:55-04:00",
+      "created_at": "2026-06-16T11:38:36-04:00",
+      "updated_at": "2026-08-05T18:14:17-04:00",
+      "vendor": "Harbor & Pine",
+      "product_type": "Shirts",
+      "tags": [
+        "SS26"
+      ],
+      "variants": [
+        {
+          "id": 90000000070071,
+          "title": "M",
+          "option1": "M",
+          "option2": null,
+          "option3": null,
+          "sku": "POPLIN-1",
+          "requires_shipping": true,
+          "taxable": true,
+          "featured_image": null,
+          "available": true,
+          "price": "145.00",
+          "grams": 300,
+          "compare_at_price": "145.00",
+          "position": 1,
+          "product_id": 9000000007007,
+          "created_at": "2026-06-16T11:38:36-04:00",
+          "updated_at": "2026-08-05T18:14:17-04:00"
+        }
+      ],
+      "images": [],
+      "options": [
+        {
+          "name": "Size",
+          "position": 1,
+          "values": [
+            "M"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9000000008008,
+      "title": "Yard Jacket - Slub Denim",
+      "handle": "yard-jacket-slub-denim",
+      "body_html": "<p>A work jacket cut from slub denim.</p><p>Shell: 100% cotton</p><p>Pocketing: 100% organic cotton</p>",
+      "published_at": "2026-07-29T17:56:55-04:00",
+      "created_at": "2026-06-16T11:38:36-04:00",
+      "updated_at": "2026-08-05T18:14:17-04:00",
+      "vendor": "Harbor & Pine",
+      "product_type": "Outerwear",
+      "tags": [
+        "AW26"
+      ],
+      "variants": [
+        {
+          "id": 90000000080081,
+          "title": "M",
+          "option1": "M",
+          "option2": null,
+          "option3": null,
+          "sku": "HAUL-J-1",
+          "requires_shipping": true,
+          "taxable": true,
+          "featured_image": null,
+          "available": true,
+          "price": "268.00",
+          "grams": 300,
+          "compare_at_price": null,
+          "position": 1,
+          "product_id": 9000000008008,
+          "created_at": "2026-06-16T11:38:36-04:00",
+          "updated_at": "2026-08-05T18:14:17-04:00"
+        }
+      ],
+      "images": [],
+      "options": [
+        {
+          "name": "Size",
+          "position": 1,
+          "values": [
+            "M"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9000000009009,
+      "title": "Suede Tassel Loafer",
+      "handle": "suede-tassel-loafer",
+      "body_html": "<p>A distressed suede loafer with a stitched apron.</p><p>Handmade in Italy</p>",
+      "published_at": "2026-07-29T17:56:55-04:00",
+      "created_at": "2026-06-16T11:38:36-04:00",
+      "updated_at": "2026-08-05T18:14:17-04:00",
+      "vendor": "Shoemaker D",
+      "product_type": "Footwear",
+      "tags": [
+        "footwear"
+      ],
+      "variants": [
+        {
+          "id": 90000000090091,
+          "title": "8",
+          "option1": "8",
+          "option2": null,
+          "option3": null,
+          "sku": "SUEDE--1",
+          "requires_shipping": true,
+          "taxable": true,
+          "featured_image": null,
+          "available": false,
+          "price": "395.00",
+          "grams": 300,
+          "compare_at_price": null,
+          "position": 1,
+          "product_id": 9000000009009,
+          "created_at": "2026-06-16T11:38:36-04:00",
+          "updated_at": "2026-08-05T18:14:17-04:00"
+        },
+        {
+          "id": 90000000090092,
+          "title": "9",
+          "option1": "9",
+          "option2": null,
+          "option3": null,
+          "sku": "SUEDE--2",
+          "requires_shipping": true,
+          "taxable": true,
+          "featured_image": null,
+          "available": false,
+          "price": "395.00",
+          "grams": 300,
+          "compare_at_price": null,
+          "position": 2,
+          "product_id": 9000000009009,
+          "created_at": "2026-06-16T11:38:36-04:00",
+          "updated_at": "2026-08-05T18:14:17-04:00"
+        }
+      ],
+      "images": [],
+      "options": [
+        {
+          "name": "Size",
+          "position": 1,
+          "values": [
+            "8",
+            "9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9000000010010,
+      "title": "Pleated Twill Trouser",
+      "handle": "pleated-twill-trouser",
+      "body_html": "<p>A single-pleat trouser in a Virgin wool fabric with a clean drape.</p><p>100% Virgin Wool</p><p>Made in Portugal</p><table><tr><th>SIZE</th><th>WAIST</th><th>LEG OPENING</th></tr><tr><td>32</td><td>16</td><td>8.5</td></tr></table>",
+      "published_at": "2026-07-29T17:56:55-04:00",
+      "created_at": "2026-06-16T11:38:36-04:00",
+      "updated_at": "2026-08-05T18:14:17-04:00",
+      "vendor": "Harbor & Pine",
+      "product_type": "Trousers",
+      "tags": [
+        "plan-season-SS25",
+        "b_ss25_wave2"
+      ],
+      "variants": [
+        {
+          "id": 90000000100101,
+          "title": "32",
+          "option1": "32",
+          "option2": null,
+          "option3": null,
+          "sku": "PLEATE-1",
+          "requires_shipping": true,
+          "taxable": true,
+          "featured_image": null,
+          "available": true,
+          "price": "295.00",
+          "grams": 300,
+          "compare_at_price": null,
+          "position": 1,
+          "product_id": 9000000010010,
+          "created_at": "2026-06-16T11:38:36-04:00",
+          "updated_at": "2026-08-05T18:14:17-04:00"
+        }
+      ],
+      "images": [],
+      "options": [
+        {
+          "name": "Size",
+          "position": 1,
+          "values": [
+            "32"
+          ]
+        }
+      ]
+    }
+  ]
+}
