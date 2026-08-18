@@ -1,0 +1,118 @@
+# CI for fashion-market-intel.
+#
+# Two jobs, deliberately split by engine:
+#   lint-test  -- ruff gate + the DuckDB suite (the fast, always-on signal).
+#   pg-dialect -- the pg_dialect-marked tests against a real postgres:16
+#                 service container. A green DuckDB run says nothing about
+#                 Postgres (ON CONFLICT column ambiguity, the view
+#                 transpile truncation); this job exists so dialect breaks
+#                 fail here instead of in a scheduled production run.
+#
+# Dependency install is `uv sync --locked --all-extras` from uv.lock, so no
+# test is skipped for a missing optional dependency (the FastAPI and
+# LangGraph tests guard their imports with importorskip). Both jobs install
+# the same set so the uv cache is shared and collection -- which imports
+# every test module regardless of -m filtering -- sees the same import
+# surface.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: |
+          uv sync --locked --dev --python 3.13 --all-extras
+
+      - name: Ruff (critical gate)
+        # Syntax errors and undefined names, tree-wide. The full pyproject
+        # ruff rule set is adopted incrementally via pre-commit (it runs on
+        # the files a commit touches) and is not yet a tree-wide CI gate.
+        run: uv run --no-sync ruff check . --select E9,F63,F7,F82
+
+      - name: Install Playwright chromium
+        # test_capture_browser launches a real headless chromium; the
+        # playwright PYTHON package rides in via the capture extra, but the
+        # BROWSER binary does not. Without this step both browser tests
+        # skip (with a stated reason) instead of running.
+        run: uv run --no-sync playwright install --with-deps chromium
+
+      - name: DuckDB test suite
+        # No deselects. If one ever has to be added, comment it with owner
+        # and cause, and treat it as a debt with a removal date. Skips that
+        # remain here are environmental and each prints its reason (-rs):
+        # the PostgreSQL lane (run by the pg-dialect job), the local trends
+        # database, the operator denylist, and one clustering test that
+        # needs scikit-learn (not a declared dependency).
+        #
+        # The Prefect timeout: test_grailed_engine runs flows against
+        # Prefect's ephemeral API server, whose default 20s startup budget
+        # is calibrated for laptops, not a shared CI runner under xdist
+        # load.
+        # --timeout: a per-test budget converts a hang into a named
+        # failure instead of a job-level timeout. 180s is 6x the slowest
+        # legitimate test (the browser click-throughs).
+        env:
+          PREFECT_SERVER_EPHEMERAL_STARTUP_TIMEOUT_SECONDS: "120"
+          PYTEST_ADDOPTS: "--timeout=180 --timeout-method=thread"
+        run: uv run --no-sync pytest -q -rs
+
+  pg-dialect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: fmi
+          POSTGRES_PASSWORD: fmi
+          POSTGRES_DB: fmi_ci
+        ports:
+          - 5432:5432
+        # Without a health gate the suite races the server's first boot;
+        # postgres restarts once during initdb, so wait for pg_isready.
+        options: >-
+          --health-cmd "pg_isready -U fmi -d fmi_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        # Same set as lint-test on purpose: -m filtering deselects after
+        # collection, and collection imports every test module, so this job
+        # needs the full import surface even though only pg_dialect runs.
+        run: |
+          uv sync --locked --dev --python 3.13 --all-extras
+
+      - name: Postgres-dialect suite
+        # DATABASE_URL is scoped to this step: nothing during install may
+        # observe it, and tests/test_pg_dialect.py skips (never silently
+        # passes) when it is absent -- so this step failing on skip-count
+        # zero is impossible while the service container is healthy.
+        env:
+          DATABASE_URL: postgresql://fmi:fmi@localhost:5432/fmi_ci
+        run: uv run --no-sync pytest -q -m pg_dialect

@@ -1,0 +1,34 @@
+# Pre-commit gates, written for incremental adoption: the lint hooks run
+# only on the files a commit touches, so a file must come clean when it is
+# edited. The full ruff rule set is not yet clean tree-wide, so
+# `pre-commit run --all-files` reports findings in untouched files; CI
+# gates on the critical subset (see .github/workflows/ci.yml).
+
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    # Mirrors ruff 0.15.22, the version in the project venv on 2026-08-05.
+    # Bump this rev and the venv's ruff together, or the hook and the CI
+    # gate will disagree about what clean means.
+    rev: v0.15.22
+    hooks:
+      - id: ruff-check
+      - id: ruff-format
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: check-added-large-files
+        args: ["--maxkb=2048"]
+
+  - repo: local
+    hooks:
+      # Root-level Python tends to accrete as one-off run scripts. A
+      # language:fail hook rejects any staged file matching `files` and
+      # prints `entry` as the reason. conftest.py is the pytest bootstrap
+      # and belongs at the root -- it is the only exception.
+      - id: no-new-root-level-python
+        name: block new root-level *.py (repo litter)
+        entry: 'root-level *.py is blocked: modules go in src/, tests in tests/, one-off scripts in scripts/'
+        language: fail
+        files: '^[^/]+\.py$'
+        exclude: '^conftest\.py$'
